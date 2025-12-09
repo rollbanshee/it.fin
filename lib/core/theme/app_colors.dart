@@ -9,4 +9,7 @@ class AppColors {
   static const slider = Color(0XFF505BCF);
   static const border = Color(0XFFDFE6F0);
   static const lightText = Color.fromRGBO(0, 66, 105, 0.28);
+  static const shadow15 = Color.fromRGBO(120, 131, 161, 0.15);
+  static const shadow10 = Color.fromRGBO(120, 131, 161, 0.1);
+  static const shadow = Color(0XFF7883A1);
 }

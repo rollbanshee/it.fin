@@ -3,11 +3,15 @@ class AppAssets {
   static const _svgs = 'assets/svgs/';
 
   // IMG
-  static const String man1 = '${_imgs}man1.png';
-  static const String man2 = '${_imgs}man2.png';
-  static const String man3 = '${_imgs}man3.png';
+  static const String manLooksToPhone = '${_imgs}man_looks_to_phone.png';
+  static const String manLooksToCard = '${_imgs}man_looks_to_card.png';
+  static const String manShowCard = '${_imgs}man_show_card.png';
+  static const String manLooksAway = '${_imgs}man_looks_away.png';
 
   // SVG
   static const mirGreen = '${_svgs}mir_green.svg';
   static const mirRed = '${_svgs}mir_red.svg';
+
+  // FONTS
+  static const fontInter = 'Inter';
 }

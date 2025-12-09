@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppTextStyles {
-  static const String fontFamily = 'Inter';
   static const Color defaultColor = Colors.black;
 
   static TextStyle _style(double size, FontWeight weight, {Color? color}) {
     return TextStyle(
-      fontFamily: fontFamily,
       fontSize: size,
       fontWeight: weight,
       color: color ?? defaultColor,

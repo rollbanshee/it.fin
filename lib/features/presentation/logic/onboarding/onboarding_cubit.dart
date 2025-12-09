@@ -16,9 +16,9 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   final PageController textController = PageController();
 
   static const List<Map<String, String>> pages = [
-    {'image': AppAssets.man1, 'text': 'Добро\nпожаловать!'},
-    {'image': AppAssets.man2, 'text': 'от 1000 ₽\nдо 100 дней!'},
-    {'image': AppAssets.man3, 'text': 'Надежное\nприложение'},
+    {'image': AppAssets.manLooksToPhone, 'text': 'Добро\nпожаловать!'},
+    {'image': AppAssets.manLooksToCard, 'text': 'от 1000 ₽\nдо 100 дней!'},
+    {'image': AppAssets.manShowCard, 'text': 'Надежное\nприложение'},
   ];
 
   bool get isLast => state.currentPage == pages.length - 1;
