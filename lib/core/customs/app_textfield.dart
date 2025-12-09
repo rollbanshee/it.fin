@@ -12,6 +12,8 @@ class AppTextField extends StatelessWidget {
   final List<TextInputFormatter>? formatters;
   final String? hintText;
   final TextInputType keyboardType;
+  final String? errorText;
+  final Function(String v)? onChanged;
   const AppTextField({
     super.key,
     required this.controller,
@@ -19,13 +21,20 @@ class AppTextField extends StatelessWidget {
     this.formatters,
     this.hintText,
     this.keyboardType = TextInputType.number,
+    this.errorText,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
+    final error = errorText != null && errorText!.isEmpty ? null : errorText;
+    final isError = error != null && error.isNotEmpty;
     final outlineInputBorder = OutlineInputBorder(
       borderSide: BorderSide(color: AppColors.border),
       borderRadius: BorderRadius.circular(18),
+    );
+    final errorBorder = outlineInputBorder.copyWith(
+      borderSide: BorderSide(color: Colors.red),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -33,25 +42,33 @@ class AppTextField extends StatelessWidget {
         if (label.isNotEmpty) ...[
           Text(
             label,
-            style: AppTextStyles.f14w400.copyWith(color: AppColors.lightText),
+            style: AppTextStyles.f14w400.copyWith(
+              color: isError ? Colors.red : AppColors.lightText,
+            ),
           ).padding(horizontal: 10),
           Gap(10),
         ],
         TextField(
+          controller: controller,
           keyboardType: keyboardType,
           inputFormatters: formatters,
           style: AppTextStyles.f16w500,
+          onChanged: onChanged,
           decoration: InputDecoration(
             isDense: true,
             contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 12),
             hintStyle: AppTextStyles.f16w400.copyWith(
-              color: AppColors.lightText,
+              color: isError ? Colors.red : AppColors.lightText,
             ),
+            errorText: error,
             hintText: hintText,
             border: outlineInputBorder,
             enabledBorder: outlineInputBorder,
             focusedBorder: outlineInputBorder,
             disabledBorder: outlineInputBorder,
+            errorStyle: AppTextStyles.f14w400.copyWith(color: Colors.red),
+            errorBorder: errorBorder,
+            focusedErrorBorder: errorBorder,
           ),
         ),
       ],

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthState {
 
- bool get isLoading;
+ int get currentPage; bool get loading; bool get resendLoading; String get phoneError; String get smsError; String get nameError; String? get dateError; AuthEffect? get effect;
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.resendLoading, resendLoading) || other.resendLoading == resendLoading)&&(identical(other.phoneError, phoneError) || other.phoneError == phoneError)&&(identical(other.smsError, smsError) || other.smsError == smsError)&&(identical(other.nameError, nameError) || other.nameError == nameError)&&(identical(other.dateError, dateError) || other.dateError == dateError)&&(identical(other.effect, effect) || other.effect == effect));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading);
+int get hashCode => Object.hash(runtimeType,currentPage,loading,resendLoading,phoneError,smsError,nameError,dateError,effect);
 
 @override
 String toString() {
-  return 'AuthState(isLoading: $isLoading)';
+  return 'AuthState(currentPage: $currentPage, loading: $loading, resendLoading: $resendLoading, phoneError: $phoneError, smsError: $smsError, nameError: $nameError, dateError: $dateError, effect: $effect)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AuthStateCopyWith<$Res>  {
   factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) _then) = _$AuthStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading
+ int currentPage, bool loading, bool resendLoading, String phoneError, String smsError, String nameError, String? dateError, AuthEffect? effect
 });
 
 
@@ -62,10 +62,17 @@ class _$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? currentPage = null,Object? loading = null,Object? resendLoading = null,Object? phoneError = null,Object? smsError = null,Object? nameError = null,Object? dateError = freezed,Object? effect = freezed,}) {
   return _then(_self.copyWith(
-isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,
+currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
+as int,loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
+as bool,resendLoading: null == resendLoading ? _self.resendLoading : resendLoading // ignore: cast_nullable_to_non_nullable
+as bool,phoneError: null == phoneError ? _self.phoneError : phoneError // ignore: cast_nullable_to_non_nullable
+as String,smsError: null == smsError ? _self.smsError : smsError // ignore: cast_nullable_to_non_nullable
+as String,nameError: null == nameError ? _self.nameError : nameError // ignore: cast_nullable_to_non_nullable
+as String,dateError: freezed == dateError ? _self.dateError : dateError // ignore: cast_nullable_to_non_nullable
+as String?,effect: freezed == effect ? _self.effect : effect // ignore: cast_nullable_to_non_nullable
+as AuthEffect?,
   ));
 }
 
@@ -150,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int currentPage,  bool loading,  bool resendLoading,  String phoneError,  String smsError,  String nameError,  String? dateError,  AuthEffect? effect)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.isLoading);case _:
+return $default(_that.currentPage,_that.loading,_that.resendLoading,_that.phoneError,_that.smsError,_that.nameError,_that.dateError,_that.effect);case _:
   return orElse();
 
 }
@@ -171,10 +178,10 @@ return $default(_that.isLoading);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int currentPage,  bool loading,  bool resendLoading,  String phoneError,  String smsError,  String nameError,  String? dateError,  AuthEffect? effect)  $default,) {final _that = this;
 switch (_that) {
 case _AuthState():
-return $default(_that.isLoading);case _:
+return $default(_that.currentPage,_that.loading,_that.resendLoading,_that.phoneError,_that.smsError,_that.nameError,_that.dateError,_that.effect);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -191,10 +198,10 @@ return $default(_that.isLoading);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int currentPage,  bool loading,  bool resendLoading,  String phoneError,  String smsError,  String nameError,  String? dateError,  AuthEffect? effect)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.isLoading);case _:
+return $default(_that.currentPage,_that.loading,_that.resendLoading,_that.phoneError,_that.smsError,_that.nameError,_that.dateError,_that.effect);case _:
   return null;
 
 }
@@ -206,10 +213,17 @@ return $default(_that.isLoading);case _:
 
 
 class _AuthState implements AuthState {
-  const _AuthState({this.isLoading = false});
+  const _AuthState({this.currentPage = 0, this.loading = false, this.resendLoading = false, this.phoneError = '', this.smsError = '', this.nameError = '', this.dateError = null, this.effect});
   
 
-@override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  int currentPage;
+@override@JsonKey() final  bool loading;
+@override@JsonKey() final  bool resendLoading;
+@override@JsonKey() final  String phoneError;
+@override@JsonKey() final  String smsError;
+@override@JsonKey() final  String nameError;
+@override@JsonKey() final  String? dateError;
+@override final  AuthEffect? effect;
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
@@ -221,16 +235,16 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.resendLoading, resendLoading) || other.resendLoading == resendLoading)&&(identical(other.phoneError, phoneError) || other.phoneError == phoneError)&&(identical(other.smsError, smsError) || other.smsError == smsError)&&(identical(other.nameError, nameError) || other.nameError == nameError)&&(identical(other.dateError, dateError) || other.dateError == dateError)&&(identical(other.effect, effect) || other.effect == effect));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading);
+int get hashCode => Object.hash(runtimeType,currentPage,loading,resendLoading,phoneError,smsError,nameError,dateError,effect);
 
 @override
 String toString() {
-  return 'AuthState(isLoading: $isLoading)';
+  return 'AuthState(currentPage: $currentPage, loading: $loading, resendLoading: $resendLoading, phoneError: $phoneError, smsError: $smsError, nameError: $nameError, dateError: $dateError, effect: $effect)';
 }
 
 
@@ -241,7 +255,7 @@ abstract mixin class _$AuthStateCopyWith<$Res> implements $AuthStateCopyWith<$Re
   factory _$AuthStateCopyWith(_AuthState value, $Res Function(_AuthState) _then) = __$AuthStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading
+ int currentPage, bool loading, bool resendLoading, String phoneError, String smsError, String nameError, String? dateError, AuthEffect? effect
 });
 
 
@@ -258,10 +272,17 @@ class __$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? currentPage = null,Object? loading = null,Object? resendLoading = null,Object? phoneError = null,Object? smsError = null,Object? nameError = null,Object? dateError = freezed,Object? effect = freezed,}) {
   return _then(_AuthState(
-isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,
+currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
+as int,loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
+as bool,resendLoading: null == resendLoading ? _self.resendLoading : resendLoading // ignore: cast_nullable_to_non_nullable
+as bool,phoneError: null == phoneError ? _self.phoneError : phoneError // ignore: cast_nullable_to_non_nullable
+as String,smsError: null == smsError ? _self.smsError : smsError // ignore: cast_nullable_to_non_nullable
+as String,nameError: null == nameError ? _self.nameError : nameError // ignore: cast_nullable_to_non_nullable
+as String,dateError: freezed == dateError ? _self.dateError : dateError // ignore: cast_nullable_to_non_nullable
+as String?,effect: freezed == effect ? _self.effect : effect // ignore: cast_nullable_to_non_nullable
+as AuthEffect?,
   ));
 }
 

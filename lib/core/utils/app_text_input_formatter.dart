@@ -5,8 +5,13 @@ class AppTextInputFormatter {
     mask: '+7 ### ### ####',
     filter: {"#": RegExp(r'[0-9]')},
   );
+
+  static final dateMaskFormatter = MaskTextInputFormatter(
+    mask: '##.##.####',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+  
   static String getUnmaskedNumber(String masked) {
     return masked.replaceAll(RegExp(r'[^0-9]'), '');
   }
 }
- 

@@ -66,7 +66,7 @@ class AppButton extends StatelessWidget {
     return BouncingButton(
       onPress: onPress,
       behavior: behavior,
-      isNotActive: disabled || isLoading,
+      isDisabled: disabled || isLoading,
       child: Container(
         height: height,
         alignment: Alignment.center,

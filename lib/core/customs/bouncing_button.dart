@@ -6,36 +6,67 @@ class BouncingButton extends StatefulWidget {
   final Widget child;
   final VoidCallback? onPress;
   final HitTestBehavior? behavior;
-  final bool? isNotActive;
+  final bool isDisabled;
 
   const BouncingButton({
     super.key,
     required this.child,
     required this.onPress,
     this.behavior,
-    this.isNotActive,
+    this.isDisabled = false,
   });
 
   @override
-  _BouncingButtonState createState() => _BouncingButtonState();
+  State<BouncingButton> createState() => _BouncingButtonState();
 }
 
 class _BouncingButtonState extends State<BouncingButton>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
+  late final AnimationController _controller;
+  late final Animation<double> _scale;
+
+  bool _pressed = false;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 100),
-      lowerBound: 0.0,
-      upperBound: 0.1,
+      duration: const Duration(milliseconds: 120),
     );
 
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.2).animate(_controller);
+    _scale = Tween<double>(
+      begin: 1.0,
+      end: 0.9,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+  }
+
+  void _press() {
+    if (_pressed || widget.isDisabled) return;
+    _pressed = true;
+    _controller.forward();
+  }
+
+  void _release({bool trigger = true}) async {
+    if (!_pressed) return;
+    _pressed = false;
+
+    // Минимум один frame для mouse
+    if (_controller.value < 1.0) {
+      await Future.delayed(const Duration(milliseconds: 30));
+    }
+
+    _controller.reverse();
+
+    if (trigger && !widget.isDisabled) {
+      widget.onPress?.call();
+    }
+  }
+
+  void _cancel() {
+    if (!_pressed) return;
+    _pressed = false;
+    _controller.reverse();
   }
 
   @override
@@ -47,29 +78,14 @@ class _BouncingButtonState extends State<BouncingButton>
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      behavior: widget.behavior,
-      onTapDown: widget.isNotActive == true
-          ? null
-          : (TapDownDetails details) {
-              _controller.forward();
-            },
-      onTapUp: widget.isNotActive == true
-          ? null
-          : (TapUpDetails details) async {
-              await Future.delayed(const Duration(milliseconds: 80));
-              _controller.reverse();
-              if (widget.onPress != null) widget.onPress!();
-            },
-      onTapCancel: widget.isNotActive == true
-          ? null
-          : () async {
-              await Future.delayed(const Duration(milliseconds: 80));
-              _controller.reverse();
-            },
+      behavior: widget.behavior ?? HitTestBehavior.opaque,
+      onTapDown: (_) => _press(),
+      onTapUp: (_) => _release(trigger: true),
+      onTapCancel: _cancel,
       child: AnimatedBuilder(
-        animation: _scaleAnimation,
-        builder: (context, child) {
-          return Transform.scale(scale: _scaleAnimation.value, child: child);
+        animation: _scale,
+        builder: (_, child) {
+          return Transform.scale(scale: _scale.value, child: child);
         },
         child: widget.child,
       ),
