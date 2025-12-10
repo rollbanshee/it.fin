@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
-import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
 
 import 'containers/calculator_container.dart';
+import 'widgets/feedback_banner.dart';
 import 'widgets/to_right_button.dart';
+import 'widgets/top_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -24,12 +25,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Gap(25),
-                Text(
-                  'IT-финансы',
-                  style: AppTextStyles.f18w700.copyWith(
-                    color: AppColors.mainPurple,
-                  ),
-                ),
+                TopBar(),
                 CalculatorContainer(),
                 Gap(15),
                 ToRightButton(
@@ -46,6 +42,8 @@ class HomeScreen extends StatelessWidget {
                 Gap(10),
                 ToRightButton(label: 'Документы', onPress: () {}),
                 Gap(30),
+                FeedbackBanner(),
+                Gap(25),
               ],
             ),
           ),

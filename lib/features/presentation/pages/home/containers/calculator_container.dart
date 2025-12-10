@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/home/calculator/calculator_cubit.dart';
 
 import '../../../../../core/customs/app_button.dart';
 import '../../../../../core/customs/app_container.dart';
@@ -12,41 +14,49 @@ class CalculatorContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Gap(10),
-        FromAmountToDaysBanner(),
-        Gap(10),
-        AppContainer(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AppSlider(
-                value: 14214,
-                max: 100000,
-                min: 1000,
-                step: 1000,
-                label: 'Выберите сумму',
-                onChanged: (v) {},
-              ),
-              Gap(15),
-              AppSlider(
-                value: 10,
-                max: 100,
-                min: 7,
-                step: 1,
-                label: 'Выберите срок',
-                badge: 'дней',
-                onChanged: (v) {},
-              ),
-              Gap(15),
-              RefundDeadlineRow(deadline: '19.06.26', amount: 27000),
-              Gap(15),
-              AppButton(onPress: () {}, text: 'Получить деньги'),
-            ],
+    return BlocProvider(
+      create: (context) => CalculatorCubit(),
+      child: Column(
+        children: [
+          Gap(10),
+          FromAmountToDaysBanner(),
+          Gap(10),
+          BlocBuilder<CalculatorCubit, CalculatorState>(
+            builder: (context, state) {
+              final calcCubit = context.read<CalculatorCubit>();
+              return AppContainer(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppSlider(
+                      value: state.amount,
+                      max: 100000,
+                      min: 1000,
+                      step: 1000,
+                      label: 'Выберите сумму',
+                      onChanged: calcCubit.onAmountChanged,
+                    ),
+                    Gap(15),
+                    AppSlider(
+                      value: state.term,
+                      max: 100,
+                      min: 7,
+                      step: 1,
+                      label: 'Выберите срок',
+                      badge: 'дней',
+                      onChanged: calcCubit.onTermChanged,
+                    ),
+                    Gap(15),
+                    RefundDeadlineRow(deadline: state.deadline, amount: state.refundAmount),
+                    Gap(15),
+                    AppButton(onPress: () {}, text: 'Получить деньги'),
+                  ],
+                ),
+              );
+            },
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

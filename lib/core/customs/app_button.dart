@@ -23,7 +23,9 @@ class AppButton extends StatelessWidget {
   final Color? disabledColor;
   final Color? disabledTextColor;
   final Color? loadingColor;
-
+  final BoxBorder? border;
+  final Color borderColor;
+  final double? width;
   const AppButton({
     super.key,
     required this.onPress,
@@ -42,6 +44,9 @@ class AppButton extends StatelessWidget {
     this.loadingColor,
     this.textColor,
     this.disabledTextColor,
+    this.border,
+    this.borderColor = Colors.transparent,
+    this.width,
   });
 
   Color get _color =>
@@ -68,11 +73,15 @@ class AppButton extends StatelessWidget {
       behavior: behavior,
       isDisabled: disabled || isLoading,
       child: Container(
+        width: width,
         height: height,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: disabled ? _disabledColor : _color,
           borderRadius: BorderRadius.circular(radius),
+          border: borderColor == Colors.transparent
+              ? null
+              : border ?? Border.all(color: borderColor),
         ),
         child: isLoading
             ? SizedBox(
