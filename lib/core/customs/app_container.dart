@@ -9,6 +9,7 @@ class AppContainer extends StatelessWidget {
   final double? width;
   final double? height;
   final Widget? child;
+  final bool shadowOn;
   const AppContainer({
     super.key,
     this.innerPadding = const EdgeInsets.all(25),
@@ -18,6 +19,7 @@ class AppContainer extends StatelessWidget {
     this.width,
     this.height,
     this.child,
+    this.shadowOn = true,
   });
 
   @override
@@ -28,11 +30,19 @@ class AppContainer extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: bgColor,
-        border: Border.all(color: borderColor),
+        border: borderColor == Colors.transparent
+            ? null
+            : Border.all(color: borderColor),
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: [
-          BoxShadow(blurRadius: 15, spreadRadius: 0, color: AppColors.shadow15),
-        ],
+        boxShadow: shadowOn
+            ? [
+                BoxShadow(
+                  blurRadius: 15,
+                  spreadRadius: 0,
+                  color: AppColors.shadow15,
+                ),
+              ]
+            : null,
       ),
       child: child,
     );

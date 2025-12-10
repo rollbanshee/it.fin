@@ -4,12 +4,15 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/widgets.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:it_fin_cloaca/core/utils/app_validations.dart';
+import 'package:it_fin_cloaca/features/domain/entities/user/user_entity.dart';
+import 'package:it_fin_cloaca/features/domain/repository/auth_repo.dart';
 
 part 'auth_state.dart';
 part 'auth_cubit.freezed.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(AuthState());
+  AuthCubit(this._authRepository) : super(AuthState());
+  final AuthRepository _authRepository;
 
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController smsController = TextEditingController();
@@ -44,6 +47,13 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> reg() async {
     emit(state.copyWith(loading: true));
+    await _authRepository.saveUser(
+      UserEntity(
+        phone: phoneController.text,
+        name: nameController.text,
+        birthDate: dateController.text,
+      ),
+    );
     await Future.delayed(const Duration(seconds: 2));
     emit(state.copyWith(loading: false, effect: AuthEffect.loggedIn));
   }

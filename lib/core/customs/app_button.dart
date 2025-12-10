@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:it_fin_cloaca/core/customs/bouncing_button.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 
-enum ButtonType { white, purple }
+enum ButtonType { white, purple, black }
 
 class AppButton extends StatelessWidget {
   final VoidCallback onPress;
@@ -51,20 +51,34 @@ class AppButton extends StatelessWidget {
 
   Color get _color =>
       color ??
-      (type == ButtonType.purple ? AppColors.mainPurple : Colors.white);
+      (type == ButtonType.purple
+          ? AppColors.mainPurple
+          : type == ButtonType.black
+          ? Colors.black
+          : Colors.white);
   Color get _disabledColor =>
       disabledColor ??
-      (type == ButtonType.purple ? AppColors.lightPurple : AppColors.border);
+      (type == ButtonType.purple
+          ? AppColors.lightPurple
+          : type == ButtonType.black
+          ? Colors.black26
+          : AppColors.border);
   Color get _loadingColor =>
       loadingColor ??
-      (type == ButtonType.purple ? Colors.white : AppColors.mainPurple);
+      (type == ButtonType.purple || type == ButtonType.black
+          ? Colors.white
+          : AppColors.mainPurple);
   Color get _textColor =>
       textColor ??
-      (type == ButtonType.purple ? Colors.white : AppColors.mainPurple);
+      (type == ButtonType.purple || type == ButtonType.black
+          ? Colors.white
+          : AppColors.mainPurple);
   Color get _disabledTextColor =>
       disabledTextColor ??
       (type == ButtonType.purple
           ? AppColors.lightPurpleText
+          : type == ButtonType.black
+          ? Colors.black38
           : AppColors.lightText);
   @override
   Widget build(BuildContext context) {

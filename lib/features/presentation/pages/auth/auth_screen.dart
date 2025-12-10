@@ -8,7 +8,6 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/customs/app_button.dart';
 import 'package:it_fin_cloaca/core/customs/app_policy_and_version.dart';
-import 'package:it_fin_cloaca/core/data/local/app_local.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
@@ -51,7 +50,6 @@ class AuthScreen extends StatelessWidget {
                         case AuthEffect.goToReg:
                           authCubit.goToPage(2);
                         case AuthEffect.loggedIn:
-                          await AppLocal.instance.saveToken('token');
                           if (context.mounted) {
                             context.go(AppRoutes.home);
                           }

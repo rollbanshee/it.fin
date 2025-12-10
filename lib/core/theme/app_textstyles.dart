@@ -19,6 +19,14 @@ class AppTextStyles {
   static TextStyle f10w800 = _style(10, FontWeight.w800);
   static TextStyle f10w900 = _style(10, FontWeight.w900);
 
+  // 11
+  static TextStyle f11w400 = _style(11, FontWeight.w400);
+  static TextStyle f11w500 = _style(11, FontWeight.w500);
+  static TextStyle f11w600 = _style(11, FontWeight.w600);
+  static TextStyle f11w700 = _style(11, FontWeight.w700);
+  static TextStyle f11w800 = _style(11, FontWeight.w800);
+  static TextStyle f11w900 = _style(11, FontWeight.w900);
+
   // 12
   static TextStyle f12w400 = _style(12, FontWeight.w400);
   static TextStyle f12w500 = _style(12, FontWeight.w500);

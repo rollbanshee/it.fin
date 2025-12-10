@@ -27,7 +27,7 @@ class PrefsService {
     } catch (e, stack) {
       log.e('Ошибка при saveData($key): $e');
       log.e(stack);
-      return false;
+      rethrow;
     }
   }
 
@@ -37,7 +37,7 @@ class PrefsService {
     } catch (e, stack) {
       log.e('Ошибка при getData($key): $e');
       log.e(stack);
-      return null;
+      rethrow;
     }
   }
 
@@ -47,6 +47,7 @@ class PrefsService {
     } catch (e, stack) {
       log.e('Ошибка при remove($key): $e');
       log.e(stack);
+      rethrow;
     }
   }
 
@@ -56,6 +57,7 @@ class PrefsService {
     } catch (e, stack) {
       log.e('Ошибка при clear(): $e');
       log.e(stack);
+      rethrow;
     }
   }
 }

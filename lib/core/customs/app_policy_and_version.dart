@@ -13,7 +13,7 @@ class AppPolicyAndVersion extends StatelessWidget {
       children: [
         Text(
           'Политика конфиденциальности',
-          style: AppTextStyles.f12w600.copyWith(
+          style: AppTextStyles.f11w600.copyWith(
             color: color,
             decoration: TextDecoration.underline,
             decorationColor: color,
@@ -23,7 +23,7 @@ class AppPolicyAndVersion extends StatelessWidget {
         ),
         Text(
           'Политика в отношении обработки персональных данных',
-          style: AppTextStyles.f12w600.copyWith(
+          style: AppTextStyles.f11w600.copyWith(
             color: color,
             decoration: TextDecoration.underline,
             decorationColor: color,
@@ -33,7 +33,7 @@ class AppPolicyAndVersion extends StatelessWidget {
         ),
         Text(
           'Версия приложения: 0.0.00 (000000000)',
-          style: AppTextStyles.f12w600.copyWith(height: 1.5, color: color),
+          style: AppTextStyles.f11w600.copyWith(height: 1.5, color: color),
         ),
       ],
     );

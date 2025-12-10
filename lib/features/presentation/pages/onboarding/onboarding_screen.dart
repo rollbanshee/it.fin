@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:it_fin_cloaca/core/customs/app_button.dart';
-import 'package:it_fin_cloaca/core/data/local/app_local.dart';
 import 'package:it_fin_cloaca/core/router/go_router.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
@@ -19,10 +18,7 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<OnboardingCubit, OnboardingState>(
       listenWhen: (previous, current) => current.finished,
-      listener: (context, state) async {
-        await AppLocal.instance.setOnboardingShown(state.finished);
-        router.refresh();
-      },
+      listener: (context, state) => router.refresh(),
       builder: (context, state) {
         final onboardingCubit = context.read<OnboardingCubit>();
         final pages = OnboardingCubit.pages;

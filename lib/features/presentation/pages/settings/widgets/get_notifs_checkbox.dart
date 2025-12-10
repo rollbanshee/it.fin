@@ -6,41 +6,35 @@ import '../../../../../core/customs/bouncing_button.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_textstyles.dart';
 
-class ToRightButton extends StatelessWidget {
+class GetNotifsCheckbox extends StatelessWidget {
   final VoidCallback onPress;
-  final String label;
-  final IconData icon;
-  final Color iconColor;
-  final double size;
-  const ToRightButton({
-    super.key,
-    required this.onPress,
-    required this.label,
-    this.icon = CupertinoIcons.right_chevron,
-    this.iconColor = AppColors.mainPurple,
-    this.size = 24,
-  });
+  const GetNotifsCheckbox({super.key, required this.onPress});
 
   @override
   Widget build(BuildContext context) {
     return BouncingButton(
       onPress: onPress,
       child: AppContainer(
-        innerPadding: EdgeInsets.symmetric(horizontal: 25),
-        height: 70,
+        shadowOn: false,
         radius: 18,
+        innerPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 18),
         child: Row(
           children: [
             Expanded(
               child: Text(
-                label,
+                'Получать уведомления',
                 style: AppTextStyles.f16w600.copyWith(
                   color: AppColors.mainPurple,
+                  height: 1.2,
                 ),
               ),
             ),
-            Gap(10),
-            Icon(icon, color: iconColor, size: size),
+            Gap(25),
+            Icon(
+              CupertinoIcons.checkmark_square_fill,
+              color: AppColors.mainPurple,
+              size: 32,
+            ),
           ],
         ),
       ),

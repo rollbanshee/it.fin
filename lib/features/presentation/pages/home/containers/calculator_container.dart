@@ -6,6 +6,7 @@ import 'package:it_fin_cloaca/features/presentation/logic/home/calculator/calcul
 import '../../../../../core/customs/app_button.dart';
 import '../../../../../core/customs/app_container.dart';
 import '../../../../../core/customs/app_slider.dart';
+import '../../../../../core/di/get_it.dart';
 import '../widgets/from_amount_to_days_banner.dart';
 import '../widgets/refund_deadline_row.dart';
 
@@ -15,7 +16,7 @@ class CalculatorContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CalculatorCubit(),
+      create: (context) => getIt.get<CalculatorCubit>(),
       child: Column(
         children: [
           Gap(10),
@@ -47,7 +48,10 @@ class CalculatorContainer extends StatelessWidget {
                       onChanged: calcCubit.onTermChanged,
                     ),
                     Gap(15),
-                    RefundDeadlineRow(deadline: state.deadline, amount: state.refundAmount),
+                    RefundDeadlineRow(
+                      deadline: state.deadline,
+                      amount: state.refundAmount,
+                    ),
                     Gap(15),
                     AppButton(onPress: () {}, text: 'Получить деньги'),
                   ],

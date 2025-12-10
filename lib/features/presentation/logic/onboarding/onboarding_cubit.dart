@@ -3,6 +3,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:it_fin_cloaca/features/data/datasources/local/onboarding_local_data_source.dart';
 
 import '../../../../core/theme/app_assets.dart';
 
@@ -10,7 +11,8 @@ part 'onboarding_cubit.freezed.dart';
 part 'onboarding_state.dart';
 
 class OnboardingCubit extends Cubit<OnboardingState> {
-  OnboardingCubit() : super(OnboardingState());
+  OnboardingCubit(this._onboardingLocalDataSource) : super(OnboardingState());
+  final OnboardingLocalDataSource _onboardingLocalDataSource;
 
   final PageController imgController = PageController();
   final PageController textController = PageController();
@@ -25,6 +27,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
   Future<void> nextPage() async {
     if (isLast) {
+      await _onboardingLocalDataSource.setShown(true);
       emit(state.copyWith(finished: true));
       return;
     }

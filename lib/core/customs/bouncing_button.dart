@@ -3,15 +3,15 @@
 import 'package:flutter/material.dart';
 
 class BouncingButton extends StatefulWidget {
-  final Widget child;
   final VoidCallback? onPress;
+  final Widget child;
   final HitTestBehavior? behavior;
   final bool isDisabled;
 
   const BouncingButton({
     super.key,
-    required this.child,
     required this.onPress,
+    required this.child,
     this.behavior,
     this.isDisabled = false,
   });
@@ -53,7 +53,7 @@ class _BouncingButtonState extends State<BouncingButton>
 
     // Минимум один frame для mouse
     if (_controller.value < 1.0) {
-      await Future.delayed(const Duration(milliseconds: 30));
+      await Future.delayed(const Duration(milliseconds: 40));
     }
 
     _controller.reverse();
