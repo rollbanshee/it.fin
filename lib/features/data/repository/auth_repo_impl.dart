@@ -19,7 +19,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> logout() {
-    return local.clearUser();
+  Future<void> clearUser() async {
+    await local.clearUser();
   }
 }

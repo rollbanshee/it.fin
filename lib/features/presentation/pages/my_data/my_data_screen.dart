@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:it_fin_cloaca/core/customs/app_button.dart';
 import 'package:it_fin_cloaca/core/customs/app_policy_and_version.dart';
@@ -8,6 +9,7 @@ import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:it_fin_cloaca/features/presentation/widgets/to_right_button.dart';
 
+import '../../logic/user_manage/app_service_cubit.dart';
 import '../../widgets/top_bar.dart';
 import '../../widgets/user_name_section.dart';
 import 'widgets/birth_date_row.dart';
@@ -60,10 +62,13 @@ class MyDataScreen extends StatelessWidget {
                     // Spacer(),
                     const Gap(30),
                     Spacer(),
-                    AppButton(onPress: () {}, text: 'Выйти из профиля'),
+                    AppButton(
+                      onPress: () => context.read<UserManageCubit>().logOut(),
+                      text: 'Выйти из профиля',
+                    ),
                     Gap(10),
                     AppButton(
-                      onPress: () {},
+                      onPress: () => context.read<UserManageCubit>().logOut(),
                       text: 'Удалить аккаунт',
                       type: ButtonType.black,
                     ),

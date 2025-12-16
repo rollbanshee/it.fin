@@ -1,10 +1,10 @@
-part of 'auth_cubit.dart';
+part of 'auth_steps_cubit.dart';
 
 enum AuthEffect { startTimerAndGoSms, startTimerOnly, goToReg, loggedIn }
 
 @freezed
-abstract class AuthState with _$AuthState {
-  const factory AuthState({
+abstract class AuthStepsState with _$AuthStepsState {
+  const factory AuthStepsState({
     @Default(0) int currentPage,
     @Default(false) bool loading,
     @Default(false) bool resendLoading,
@@ -13,5 +13,5 @@ abstract class AuthState with _$AuthState {
     @Default('') String nameError,
     @Default(null) String? dateError,
     AuthEffect? effect,
-  }) = _AuthState;
+  }) = _AuthStepsState;
 }

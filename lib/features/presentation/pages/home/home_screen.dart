@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/customs/app_button.dart';
 import 'package:it_fin_cloaca/core/customs/app_policy_and_version.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/user_manage/app_service_cubit.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 import '../../widgets/user_name_section.dart';
@@ -70,7 +72,10 @@ class HomeScreen extends StatelessWidget {
                   onPress: () => context.push(AppRoutes.documents),
                 ),
                 Gap(40),
-                AppButton(onPress: () {}, text: 'Выйти из профиля'),
+                AppButton(
+                  onPress: () => context.read<UserManageCubit>().logOut(),
+                  text: 'Выйти из профиля',
+                ),
                 Gap(40),
                 FeedbackBanner(),
                 Gap(40),

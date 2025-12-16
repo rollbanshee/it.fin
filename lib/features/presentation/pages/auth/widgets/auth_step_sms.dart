@@ -5,14 +5,14 @@ import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
 import 'package:pinput/pinput.dart';
 
-import '../../../logic/auth/auth_cubit.dart';
+import '../../../logic/auth_steps/auth_steps_cubit.dart';
 
 class AuthStepSms extends StatelessWidget {
   const AuthStepSms({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final authCubit = context.read<AuthCubit>();
+    final authCubit = context.read<AuthStepsCubit>();
     final smsController = authCubit.smsController;
     return Column(
       children: [

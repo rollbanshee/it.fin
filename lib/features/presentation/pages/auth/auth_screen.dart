@@ -11,7 +11,7 @@ import 'package:it_fin_cloaca/core/customs/app_policy_and_version.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
-import 'package:it_fin_cloaca/features/presentation/logic/auth/auth_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/auth_steps/auth_steps_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/timer/timer_cubit.dart';
 import 'package:styled_widget/styled_widget.dart';
 
@@ -24,7 +24,7 @@ class AuthScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authCubit = context.read<AuthCubit>();
+    final authCubit = context.read<AuthStepsCubit>();
     final timerCubit = context.read<TimerCubit>();
     return Scaffold(
       backgroundColor: Colors.white,
@@ -38,7 +38,7 @@ class AuthScreen extends StatelessWidget {
                 hasScrollBody: false,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 25),
-                  child: BlocConsumer<AuthCubit, AuthState>(
+                  child: BlocConsumer<AuthStepsCubit, AuthStepsState>(
                     listenWhen: (prev, curr) => prev.effect != curr.effect,
                     listener: (context, state) async {
                       switch (state.effect) {

@@ -7,11 +7,11 @@ import 'package:it_fin_cloaca/core/utils/app_validations.dart';
 import 'package:it_fin_cloaca/features/domain/entities/user/user_entity.dart';
 import 'package:it_fin_cloaca/features/domain/repository/auth_repo.dart';
 
-part 'auth_state.dart';
-part 'auth_cubit.freezed.dart';
+part 'auth_steps_state.dart';
+part 'auth_steps_cubit.freezed.dart';
 
-class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authRepository) : super(AuthState());
+class AuthStepsCubit extends Cubit<AuthStepsState> {
+  AuthStepsCubit(this._authRepository) : super(AuthStepsState());
   final AuthRepository _authRepository;
 
   final TextEditingController phoneController = TextEditingController();

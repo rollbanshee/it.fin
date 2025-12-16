@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:it_fin_cloaca/core/utils/app_text_input_formatter.dart';
-import 'package:it_fin_cloaca/features/presentation/logic/auth/auth_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/auth_steps/auth_steps_cubit.dart';
 
 import '../../../../../core/customs/app_textfield.dart';
 import '../../../../../core/theme/app_colors.dart';
@@ -13,7 +13,7 @@ class AuthStepInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authCubit = context.read<AuthCubit>();
+    final authCubit = context.read<AuthStepsCubit>();
     final nameController = authCubit.nameController;
     final dateController = authCubit.dateController;
     return Column(
@@ -26,7 +26,7 @@ class AuthStepInfo extends StatelessWidget {
         Gap(70),
         AppTextField(
           controller: nameController,
-            onChanged: authCubit.nameValidation,
+          onChanged: authCubit.nameValidation,
           hintText: 'Имя',
           keyboardType: TextInputType.text,
           errorText: authCubit.state.nameError,

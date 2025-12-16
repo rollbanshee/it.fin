@@ -5,10 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/di/get_it.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
+import 'package:it_fin_cloaca/core/router/redirect_service.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
-import 'package:it_fin_cloaca/features/data/datasources/local/auth_local_data_source.dart';
-import 'package:it_fin_cloaca/features/data/datasources/local/onboarding_local_data_source.dart';
-import 'package:it_fin_cloaca/features/presentation/logic/auth/auth_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/auth_steps/auth_steps_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/onboarding/onboarding_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/timer/timer_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/auth/auth_screen.dart';
@@ -25,15 +24,7 @@ import '../theme/app_transitions.dart';
 
 final GoRouter router = GoRouter(
   initialLocation: AppRoutes.home,
-  redirect: (context, state) {
-    final onBoardingLocal = getIt.get<OnboardingLocalDataSource>();
-    final authLocal = getIt.get<AuthLocalDataSource>();
-    final onboardingShown = onBoardingLocal.isShown;
-    final user = authLocal.getUser();
-    if (!onboardingShown) return AppRoutes.onboarding;
-    if (user == null) return AppRoutes.auth;
-    return null;
-  },
+  redirect: (context, state) => getIt<RedirectService>().routeCheck(),
   routes: [
     GoRoute(
       path: AppRoutes.onboarding,
@@ -47,7 +38,7 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => AppTransitions.cupertinoPage(
         MultiBlocProvider(
           providers: [
-            BlocProvider(create: (context) => getIt.get<AuthCubit>()),
+            BlocProvider(create: (context) => getIt.get<AuthStepsCubit>()),
             BlocProvider(create: (context) => getIt.get<TimerCubit>()),
           ],
           child: AuthScreen(),
@@ -69,7 +60,7 @@ final GoRouter router = GoRouter(
           pageBuilder: (context, state) =>
               AppTransitions.cupertinoPage(SettingsScreen(), state),
         ),
-         GoRoute(
+        GoRoute(
           path: AppRoutes.myData,
           pageBuilder: (context, state) =>
               AppTransitions.cupertinoPage(MyDataScreen(), state),
