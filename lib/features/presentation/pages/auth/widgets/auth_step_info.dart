@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:it_fin_cloaca/core/utils/app_text_input_formatter.dart';
@@ -27,6 +28,10 @@ class AuthStepInfo extends StatelessWidget {
         AppTextField(
           controller: nameController,
           onChanged: authCubit.nameValidation,
+          formatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[A-Za-zА-Яа-яЁё \-]')),
+            LengthLimitingTextInputFormatter(50),
+          ],
           hintText: 'Имя',
           keyboardType: TextInputType.text,
           errorText: authCubit.state.nameError,

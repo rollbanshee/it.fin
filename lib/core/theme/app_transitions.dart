@@ -5,7 +5,7 @@ class AppTransitions {
   static Page<T> cupertinoPage<T>(Widget child, GoRouterState state) {
     return CustomTransitionPage<T>(
       key: state.pageKey,
-      transitionDuration: const Duration(milliseconds: 250),
+      transitionDuration: const Duration(milliseconds: 300),
       child: child,
       transitionsBuilder: (context, animation, secondary, child) {
         return CupertinoPageTransition(
@@ -21,8 +21,8 @@ class AppTransitions {
   static CustomTransitionPage<T> fade<T>(Widget child, GoRouterState state) {
     return CustomTransitionPage<T>(
       key: state.pageKey,
-      transitionDuration: const Duration(milliseconds: 250),
-      reverseTransitionDuration: const Duration(milliseconds: 250),
+      transitionDuration: const Duration(milliseconds: 300),
+      reverseTransitionDuration: const Duration(milliseconds: 300),
       child: child,
       transitionsBuilder: (context, animation, secondary, child) {
         final fade = CurvedAnimation(parent: animation, curve: Curves.easeOut);
@@ -30,7 +30,7 @@ class AppTransitions {
         return FadeTransition(
           opacity: fade,
           child: ScaleTransition(
-            scale: Tween<double>(begin: 0.98, end: 1.0).animate(fade),
+            scale: Tween<double>(begin: 0.9, end: 1.0).animate(fade),
             child: child,
           ),
         );

@@ -6,7 +6,13 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_textstyles.dart';
 
 class ActiveLoanPurpleSection extends StatelessWidget {
-  const ActiveLoanPurpleSection({super.key});
+  final String loanNumber;
+  final String mainDebt;
+  const ActiveLoanPurpleSection({
+    super.key,
+    required this.loanNumber,
+    required this.mainDebt,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +30,8 @@ class ActiveLoanPurpleSection extends StatelessWidget {
               Gap(10),
               Expanded(
                 child: Text(
-                  '00-000-00',
+                  loanNumber,
                   textAlign: TextAlign.end,
-
                   style: AppTextStyles.f16w600.copyWith(color: Colors.white),
                 ),
               ),
@@ -42,7 +47,7 @@ class ActiveLoanPurpleSection extends StatelessWidget {
               Gap(10),
               Expanded(
                 child: Text(
-                  '27 000 ₽',
+                  '$mainDebt ₽',
                   textAlign: TextAlign.end,
                   style: AppTextStyles.f32w600.copyWith(
                     color: Colors.white,

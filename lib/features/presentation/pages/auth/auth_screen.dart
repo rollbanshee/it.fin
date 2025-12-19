@@ -8,6 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/customs/app_button.dart';
 import 'package:it_fin_cloaca/core/customs/app_policy_and_version.dart';
+import 'package:it_fin_cloaca/core/customs/global_message.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
@@ -39,8 +40,13 @@ class AuthScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 25),
                   child: BlocConsumer<AuthStepsCubit, AuthStepsState>(
-                    listenWhen: (prev, curr) => prev.effect != curr.effect,
+                    listenWhen: (prev, curr) =>
+                        prev.effect != curr.effect || curr.error.isNotEmpty,
                     listener: (context, state) async {
+                      if (state.error.isNotEmpty) {
+                        GlobalMessage.error(state.error);
+                        return;
+                      }
                       switch (state.effect) {
                         case AuthEffect.startTimerAndGoSms:
                           timerCubit.start();

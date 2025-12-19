@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:it_fin_cloaca/features/data/models/calculator/calc_model.dart';
+import 'package:it_fin_cloaca/features/data/models/order/order_model.dart';
 
 import '../../../../../core/customs/app_container.dart';
 import '../../../../../core/theme/app_textstyles.dart';
@@ -7,7 +9,13 @@ import '../../../widgets/black_small_texts_row.dart';
 import '../../../widgets/paragraph_richtext.dart';
 
 class RequiredTermsSection extends StatelessWidget {
-  const RequiredTermsSection({super.key});
+  final OrderModel order;
+  final CalcModel calc;
+  const RequiredTermsSection({
+    super.key,
+    required this.order,
+    required this.calc,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +32,12 @@ class RequiredTermsSection extends StatelessWidget {
           Gap(5),
           BlackSmallTextsRow(
             title1: 'Процентная ставка (APR):',
-            title2: '24% годовых',
+            title2: '${order.psk}% годовых',
           ),
           Gap(5),
           BlackSmallTextsRow(
             title1: 'Общая сумма к возврату:',
-            title2: '64 800 ₽',
+            title2: '${order.refundAmount} ₽',
           ),
           Gap(20),
           ParagraphRichText(
@@ -40,12 +48,12 @@ class RequiredTermsSection extends StatelessWidget {
           Gap(20),
           BlackSmallTextsRow(
             title1: 'Минимальная/максимальная\nсумма займа:',
-            title2: '1000 ₽ - 100 000',
+            title2: '${calc.minSum} ₽ - ${calc.maxSum} ₽',
           ),
           Gap(10),
           BlackSmallTextsRow(
             title1: 'Минимальный/максимальный срок:',
-            title2: '7-365 дней',
+            title2: '${calc.minPeriod}-${calc.maxPeriod} дней',
           ),
           Gap(20),
           ParagraphRichText(

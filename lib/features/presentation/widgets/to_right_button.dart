@@ -10,16 +10,18 @@ class ToRightButton extends StatelessWidget {
   final String label;
   final String? rightLabel;
   final Widget? wid;
-  final VoidCallback onPress;
+  final VoidCallback? onPress;
   final IconData icon;
   final Color iconColor;
   final double size;
   final bool isActive;
   final bool buttonDisabled;
+  final EdgeInsets? innerPadding;
+  final double? height;
   const ToRightButton({
     super.key,
     this.label = '',
-    required this.onPress,
+    this.onPress,
     this.icon = CupertinoIcons.right_chevron,
     this.iconColor = AppColors.mainPurple,
     this.size = 24,
@@ -27,17 +29,19 @@ class ToRightButton extends StatelessWidget {
     this.rightLabel,
     this.isActive = true,
     this.buttonDisabled = false,
+    this.innerPadding,
+    this.height = 70,
   });
 
   @override
   Widget build(BuildContext context) {
     return BouncingButton(
       onPress: onPress,
-      isDisabled: !isActive ||buttonDisabled,
+      isDisabled: !isActive || buttonDisabled,
       child: AppContainer(
-        innerPadding: EdgeInsets.symmetric(horizontal: 25),
+        innerPadding: innerPadding ?? EdgeInsets.symmetric(horizontal: 25),
         shadowOn: false,
-        height: 70,
+        height: height,
         radius: 18,
         child: Row(
           children: [

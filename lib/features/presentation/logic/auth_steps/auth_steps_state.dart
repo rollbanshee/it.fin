@@ -12,6 +12,7 @@ abstract class AuthStepsState with _$AuthStepsState {
     @Default('') String smsError,
     @Default('') String nameError,
     @Default(null) String? dateError,
+    @Default('') String error,
     AuthEffect? effect,
   }) = _AuthStepsState;
 }

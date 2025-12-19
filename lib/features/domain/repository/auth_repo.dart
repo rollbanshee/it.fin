@@ -1,7 +1,13 @@
-import '../entities/user/user_entity.dart';
+import 'package:dartz/dartz.dart';
 
-abstract class AuthRepository {
-  Future<void> saveUser(UserEntity user);
-  UserEntity? getSavedUser();
-  Future<void> clearUser();
+import '../../../core/error/exception.dart';
+
+abstract class AuthRepo {
+  Future<Either<AppException, bool>> sendSmsCode(String phone);
+  Future<Either<AppException, bool>> verifySmsCode(String phone, String code);
+  Future<Either<AppException, bool>> registerUser(
+    String phone,
+    String fio,
+    String birthDate,
+  );
 }

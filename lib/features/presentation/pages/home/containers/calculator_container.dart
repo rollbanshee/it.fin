@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:it_fin_cloaca/core/utils/app_constants.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/home/calculator/calculator_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/home/home/home_cubit.dart';
 
 import '../../../../../core/customs/app_button.dart';
 import '../../../../../core/customs/app_container.dart';
@@ -17,49 +19,66 @@ class CalculatorContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => getIt.get<CalculatorCubit>(),
-      child: Column(
-        children: [
-          Gap(10),
-          FromAmountToDaysBanner(),
-          Gap(10),
-          BlocBuilder<CalculatorCubit, CalculatorState>(
-            builder: (context, state) {
-              final calcCubit = context.read<CalculatorCubit>();
-              return AppContainer(
+      child: BlocConsumer<CalculatorCubit, CalculatorState>(
+        listenWhen: (previous, current) =>
+            previous.isLoading != current.isLoading && current.error.isEmpty,
+        listener: (context, state) => context.read<HomeCubit>().refreshUser(),
+        builder: (context, state) {
+          final calcCubit = context.read<CalculatorCubit>();
+          final amount = state.amount;
+          final maxAmount = state.calc.maxSum.toDouble();
+          final minAmount = state.calc.minSum.toDouble();
+          final stepAmount = 1000;
+          final term = state.term;
+          final maxTerm = state.calc.maxPeriod.toDouble();
+          final minTerm = state.calc.minPeriod.toDouble();
+          final stepTerm = 1;
+          final deadline = AppConstants.calcDeadlineFormat(state.deadline);
+          final refundAmount = state.refundAmount;
+          return Column(
+            children: [
+              Gap(10),
+              FromAmountToDaysBanner(
+                minAmount: minAmount.toInt().toString(),
+                minTerm: maxTerm.toInt().toString(),
+              ),
+              Gap(10),
+              AppContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     AppSlider(
-                      value: state.amount,
-                      max: 100000,
-                      min: 1000,
-                      step: 1000,
+                      value: amount,
+                      max: maxAmount,
+                      min: minAmount,
+                      step: stepAmount,
                       label: 'Выберите сумму',
                       onChanged: calcCubit.onAmountChanged,
                     ),
                     Gap(15),
                     AppSlider(
-                      value: state.term,
-                      max: 100,
-                      min: 7,
-                      step: 1,
+                      value: term,
+                      max: maxTerm,
+                      min: minTerm,
+                      step: stepTerm,
                       label: 'Выберите срок',
                       badge: 'дней',
                       onChanged: calcCubit.onTermChanged,
                     ),
                     Gap(15),
-                    RefundDeadlineRow(
-                      deadline: state.deadline,
-                      amount: state.refundAmount,
-                    ),
+                    RefundDeadlineRow(deadline: deadline, amount: refundAmount),
                     Gap(15),
-                    AppButton(onPress: () {}, text: 'Получить деньги'),
+                    AppButton(
+                      onPress: () => calcCubit.getMoney(),
+                      isLoading: state.isLoading,
+                      text: 'Получить деньги',
+                    ),
                   ],
                 ),
-              );
-            },
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

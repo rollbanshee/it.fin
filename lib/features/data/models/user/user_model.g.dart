@@ -8,13 +8,27 @@ part of 'user_model.dart';
 
 _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   phone: json['phone'] as String? ?? '',
-  name: json['name'] as String? ?? '',
-  birthDate: json['birth_date'] as String? ?? '00.00.0000',
+  fio: json['fio'] as String? ?? '',
+  birthDate: json['birth'] as String? ?? '',
+  order: json['order'] == null
+      ? null
+      : OrderModel.fromJson(json['order'] as Map<String, dynamic>),
+  settings: json['settings'] == null
+      ? const SettingsModel()
+      : SettingsModel.fromJson(json['settings'] as Map<String, dynamic>),
+  cards:
+      (json['cards'] as List<dynamic>?)
+          ?.map((e) => CardModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
     <String, dynamic>{
       'phone': instance.phone,
-      'name': instance.name,
-      'birth_date': instance.birthDate,
+      'fio': instance.fio,
+      'birth': instance.birthDate,
+      'order': instance.order,
+      'settings': instance.settings,
+      'cards': instance.cards,
     };

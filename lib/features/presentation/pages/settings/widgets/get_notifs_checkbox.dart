@@ -7,8 +7,13 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_textstyles.dart';
 
 class GetNotifsCheckbox extends StatelessWidget {
+  final bool value;
   final VoidCallback onPress;
-  const GetNotifsCheckbox({super.key, required this.onPress});
+  const GetNotifsCheckbox({
+    super.key,
+    required this.value,
+    required this.onPress,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +36,9 @@ class GetNotifsCheckbox extends StatelessWidget {
             ),
             Gap(25),
             Icon(
-              CupertinoIcons.checkmark_square_fill,
+              value
+                  ? CupertinoIcons.checkmark_square_fill
+                  : CupertinoIcons.square,
               color: AppColors.mainPurple,
               size: 32,
             ),

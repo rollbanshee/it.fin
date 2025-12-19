@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
- String get phone;@JsonKey(name: 'name') String get name;@JsonKey(name: 'birth_date') String get birthDate;
+ String get phone;@JsonKey(name: 'fio') String get fio;@JsonKey(name: 'birth') String get birthDate;@JsonKey(name: 'order') OrderModel? get order;@JsonKey(name: 'settings') SettingsModel get settings;@JsonKey(name: 'cards') List<CardModel> get cards;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.name, name) || other.name == name)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.fio, fio) || other.fio == fio)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.order, order) || other.order == order)&&(identical(other.settings, settings) || other.settings == settings)&&const DeepCollectionEquality().equals(other.cards, cards));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,phone,name,birthDate);
+int get hashCode => Object.hash(runtimeType,phone,fio,birthDate,order,settings,const DeepCollectionEquality().hash(cards));
 
 @override
 String toString() {
-  return 'UserModel(phone: $phone, name: $name, birthDate: $birthDate)';
+  return 'UserModel(phone: $phone, fio: $fio, birthDate: $birthDate, order: $order, settings: $settings, cards: $cards)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- String phone,@JsonKey(name: 'name') String name,@JsonKey(name: 'birth_date') String birthDate
+ String phone,@JsonKey(name: 'fio') String fio,@JsonKey(name: 'birth') String birthDate,@JsonKey(name: 'order') OrderModel? order,@JsonKey(name: 'settings') SettingsModel settings,@JsonKey(name: 'cards') List<CardModel> cards
 });
 
 
-
+$OrderModelCopyWith<$Res>? get order;$SettingsModelCopyWith<$Res> get settings;
 
 }
 /// @nodoc
@@ -65,15 +65,39 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? name = null,Object? birthDate = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? fio = null,Object? birthDate = null,Object? order = freezed,Object? settings = null,Object? cards = null,}) {
   return _then(_self.copyWith(
 phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,fio: null == fio ? _self.fio : fio // ignore: cast_nullable_to_non_nullable
 as String,birthDate: null == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
-as String,
+as String,order: freezed == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+as OrderModel?,settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
+as SettingsModel,cards: null == cards ? _self.cards : cards // ignore: cast_nullable_to_non_nullable
+as List<CardModel>,
   ));
 }
+/// Create a copy of UserModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrderModelCopyWith<$Res>? get order {
+    if (_self.order == null) {
+    return null;
+  }
 
+  return $OrderModelCopyWith<$Res>(_self.order!, (value) {
+    return _then(_self.copyWith(order: value));
+  });
+}/// Create a copy of UserModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SettingsModelCopyWith<$Res> get settings {
+  
+  return $SettingsModelCopyWith<$Res>(_self.settings, (value) {
+    return _then(_self.copyWith(settings: value));
+  });
+}
 }
 
 
@@ -155,10 +179,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String phone, @JsonKey(name: 'name')  String name, @JsonKey(name: 'birth_date')  String birthDate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String phone, @JsonKey(name: 'fio')  String fio, @JsonKey(name: 'birth')  String birthDate, @JsonKey(name: 'order')  OrderModel? order, @JsonKey(name: 'settings')  SettingsModel settings, @JsonKey(name: 'cards')  List<CardModel> cards)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.phone,_that.name,_that.birthDate);case _:
+return $default(_that.phone,_that.fio,_that.birthDate,_that.order,_that.settings,_that.cards);case _:
   return orElse();
 
 }
@@ -176,10 +200,10 @@ return $default(_that.phone,_that.name,_that.birthDate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String phone, @JsonKey(name: 'name')  String name, @JsonKey(name: 'birth_date')  String birthDate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String phone, @JsonKey(name: 'fio')  String fio, @JsonKey(name: 'birth')  String birthDate, @JsonKey(name: 'order')  OrderModel? order, @JsonKey(name: 'settings')  SettingsModel settings, @JsonKey(name: 'cards')  List<CardModel> cards)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.phone,_that.name,_that.birthDate);case _:
+return $default(_that.phone,_that.fio,_that.birthDate,_that.order,_that.settings,_that.cards);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +220,10 @@ return $default(_that.phone,_that.name,_that.birthDate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String phone, @JsonKey(name: 'name')  String name, @JsonKey(name: 'birth_date')  String birthDate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String phone, @JsonKey(name: 'fio')  String fio, @JsonKey(name: 'birth')  String birthDate, @JsonKey(name: 'order')  OrderModel? order, @JsonKey(name: 'settings')  SettingsModel settings, @JsonKey(name: 'cards')  List<CardModel> cards)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.phone,_that.name,_that.birthDate);case _:
+return $default(_that.phone,_that.fio,_that.birthDate,_that.order,_that.settings,_that.cards);case _:
   return null;
 
 }
@@ -211,12 +235,21 @@ return $default(_that.phone,_that.name,_that.birthDate);case _:
 @JsonSerializable()
 
 class _UserModel implements UserModel {
-  const _UserModel({this.phone = '', @JsonKey(name: 'name') this.name = '', @JsonKey(name: 'birth_date') this.birthDate = '00.00.0000'});
+  const _UserModel({this.phone = '', @JsonKey(name: 'fio') this.fio = '', @JsonKey(name: 'birth') this.birthDate = '', @JsonKey(name: 'order') this.order, @JsonKey(name: 'settings') this.settings = const SettingsModel(), @JsonKey(name: 'cards') final  List<CardModel> cards = const []}): _cards = cards;
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override@JsonKey() final  String phone;
-@override@JsonKey(name: 'name') final  String name;
-@override@JsonKey(name: 'birth_date') final  String birthDate;
+@override@JsonKey(name: 'fio') final  String fio;
+@override@JsonKey(name: 'birth') final  String birthDate;
+@override@JsonKey(name: 'order') final  OrderModel? order;
+@override@JsonKey(name: 'settings') final  SettingsModel settings;
+ final  List<CardModel> _cards;
+@override@JsonKey(name: 'cards') List<CardModel> get cards {
+  if (_cards is EqualUnmodifiableListView) return _cards;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_cards);
+}
+
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +264,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.name, name) || other.name == name)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.fio, fio) || other.fio == fio)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.order, order) || other.order == order)&&(identical(other.settings, settings) || other.settings == settings)&&const DeepCollectionEquality().equals(other._cards, _cards));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,phone,name,birthDate);
+int get hashCode => Object.hash(runtimeType,phone,fio,birthDate,order,settings,const DeepCollectionEquality().hash(_cards));
 
 @override
 String toString() {
-  return 'UserModel(phone: $phone, name: $name, birthDate: $birthDate)';
+  return 'UserModel(phone: $phone, fio: $fio, birthDate: $birthDate, order: $order, settings: $settings, cards: $cards)';
 }
 
 
@@ -251,11 +284,11 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- String phone,@JsonKey(name: 'name') String name,@JsonKey(name: 'birth_date') String birthDate
+ String phone,@JsonKey(name: 'fio') String fio,@JsonKey(name: 'birth') String birthDate,@JsonKey(name: 'order') OrderModel? order,@JsonKey(name: 'settings') SettingsModel settings,@JsonKey(name: 'cards') List<CardModel> cards
 });
 
 
-
+@override $OrderModelCopyWith<$Res>? get order;@override $SettingsModelCopyWith<$Res> get settings;
 
 }
 /// @nodoc
@@ -268,16 +301,40 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? name = null,Object? birthDate = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? fio = null,Object? birthDate = null,Object? order = freezed,Object? settings = null,Object? cards = null,}) {
   return _then(_UserModel(
 phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,fio: null == fio ? _self.fio : fio // ignore: cast_nullable_to_non_nullable
 as String,birthDate: null == birthDate ? _self.birthDate : birthDate // ignore: cast_nullable_to_non_nullable
-as String,
+as String,order: freezed == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+as OrderModel?,settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
+as SettingsModel,cards: null == cards ? _self._cards : cards // ignore: cast_nullable_to_non_nullable
+as List<CardModel>,
   ));
 }
 
+/// Create a copy of UserModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrderModelCopyWith<$Res>? get order {
+    if (_self.order == null) {
+    return null;
+  }
 
+  return $OrderModelCopyWith<$Res>(_self.order!, (value) {
+    return _then(_self.copyWith(order: value));
+  });
+}/// Create a copy of UserModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SettingsModelCopyWith<$Res> get settings {
+  
+  return $SettingsModelCopyWith<$Res>(_self.settings, (value) {
+    return _then(_self.copyWith(settings: value));
+  });
+}
 }
 
 // dart format on

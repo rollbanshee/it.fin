@@ -50,6 +50,8 @@ dependencies:
   pinput: ^6.0.1
   dartz: ^0.10.1
   json_annotation: ^4.9.0
+  dio: ^5.9.0
+  flutter_dotenv: ^6.0.0
 
 
 dev_dependencies:
@@ -80,6 +82,8 @@ flutter:
   assets:
     - assets/images/
     - assets/svgs/
+    - assets/json/
+    - .env
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

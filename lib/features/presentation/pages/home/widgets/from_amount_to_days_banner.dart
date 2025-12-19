@@ -5,7 +5,13 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_textstyles.dart';
 
 class FromAmountToDaysBanner extends StatelessWidget {
-  const FromAmountToDaysBanner({super.key});
+  final String minAmount;
+  final String minTerm;
+  const FromAmountToDaysBanner({
+    super.key,
+    required this.minAmount,
+    required this.minTerm,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,18 +36,22 @@ class FromAmountToDaysBanner extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'от 1000 ₽',
-              style: AppTextStyles.f40w700.copyWith(
-                color: Colors.white,
-                height: 1,
+            Flexible(
+              child: Text(
+                'от $minAmount ₽',
+                style: AppTextStyles.f40w700.copyWith(
+                  color: Colors.white,
+                  height: 1,
+                ),
               ),
             ),
-            Text(
-              'до 100 дней',
-              style: AppTextStyles.f20w700.copyWith(
-                color: Colors.white,
-                height: 2.7,
+            Flexible(
+              child: Text(
+                'до $minTerm дней',
+                style: AppTextStyles.f20w700.copyWith(
+                  color: Colors.white,
+                  height: 2.7,
+                ),
               ),
             ),
           ],

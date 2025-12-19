@@ -7,13 +7,21 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_textstyles.dart';
 
 class AgreementCheckbox extends StatelessWidget {
+  final bool value;
+  final bool disabled;
   final VoidCallback onPress;
-  const AgreementCheckbox({super.key, required this.onPress});
+  const AgreementCheckbox({
+    super.key,
+    required this.value,
+    required this.onPress,
+    this.disabled = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return BouncingButton(
       onPress: onPress,
+      isDisabled: disabled,
       child: AppContainer(
         shadowOn: false,
         radius: 18,
@@ -21,7 +29,9 @@ class AgreementCheckbox extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              CupertinoIcons.checkmark_square_fill,
+              value
+                  ? CupertinoIcons.checkmark_square_fill
+                  : CupertinoIcons.square,
               color: AppColors.mainPurple,
               size: 32,
             ),

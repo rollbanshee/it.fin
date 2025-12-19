@@ -21,7 +21,7 @@ class OnboardingScreen extends StatelessWidget {
       listener: (context, state) => router.refresh(),
       builder: (context, state) {
         final onboardingCubit = context.read<OnboardingCubit>();
-        final pages = OnboardingCubit.pages;
+        final pages = onboardingCubit.pages;
         return Scaffold(
           backgroundColor: AppColors.mainPurple,
           body: SafeArea(

@@ -7,12 +7,19 @@ import 'package:it_fin_cloaca/core/di/get_it.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
 import 'package:it_fin_cloaca/core/router/redirect_service.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/documents/documents_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/loan_terms/loan_terms_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/payments_schedule/payments_schedule_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/settings/settings_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/splash/splash_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/auth_steps/auth_steps_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/home/home/home_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/onboarding/onboarding_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/timer/timer_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/auth/auth_screen.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/my_data/my_data_screen.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/onboarding/onboarding_screen.dart';
+import 'package:it_fin_cloaca/features/presentation/pages/splash/splash_screen.dart';
 
 import '../../features/presentation/pages/about_us/about_us_screen.dart';
 import '../../features/presentation/pages/documents/documents_screen.dart';
@@ -22,20 +29,33 @@ import '../../features/presentation/pages/payment_schedule/payment_schedule_scre
 import '../../features/presentation/pages/settings/settings_screen.dart';
 import '../theme/app_transitions.dart';
 
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final GoRouter router = GoRouter(
-  initialLocation: AppRoutes.home,
-  redirect: (context, state) => getIt<RedirectService>().routeCheck(),
+  initialLocation: AppRoutes.splash,
+  navigatorKey: rootNavigatorKey,
+  redirect: (context, state) => getIt.get<RedirectService>().routeCheck(state),
   routes: [
     GoRoute(
-      path: AppRoutes.onboarding,
+      path: AppRoutes.splash,
       builder: (context, state) => BlocProvider(
-        create: (_) => getIt.get<OnboardingCubit>(),
-        child: const OnboardingScreen(),
+        create: (context) => getIt.get<SplashCubit>(),
+        child: const SplashScreen(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.onboarding,
+      pageBuilder: (context, state) => AppTransitions.fade(
+        BlocProvider(
+          create: (_) => getIt.get<OnboardingCubit>(),
+          child: const OnboardingScreen(),
+        ),
+        state,
       ),
     ),
     GoRoute(
       path: AppRoutes.auth,
-      pageBuilder: (context, state) => AppTransitions.cupertinoPage(
+      pageBuilder: (context, state) => AppTransitions.fade(
         MultiBlocProvider(
           providers: [
             BlocProvider(create: (context) => getIt.get<AuthStepsCubit>()),
@@ -46,39 +66,64 @@ final GoRouter router = GoRouter(
         state,
       ),
     ),
-    GoRoute(
-      path: AppRoutes.home,
-      pageBuilder: (context, state) => AppTransitions.fade(HomeScreen(), state),
+    ShellRoute(
+      builder: (context, state, child) {
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(lazy: false, create: (_) => getIt.get<HomeCubit>()),
+            BlocProvider(create: (_) => getIt.get<PaymentsScheduleCubit>()),
+            BlocProvider(create: (_) => getIt.get<DocumentsCubit>()),
+          ],
+          child: child,
+        );
+      },
       routes: [
         GoRoute(
-          path: AppRoutes.paymentSchedule,
+          path: AppRoutes.home,
           pageBuilder: (context, state) =>
-              AppTransitions.cupertinoPage(PaymentScheduleScreen(), state),
-        ),
-        GoRoute(
-          path: AppRoutes.settings,
-          pageBuilder: (context, state) =>
-              AppTransitions.cupertinoPage(SettingsScreen(), state),
-        ),
-        GoRoute(
-          path: AppRoutes.myData,
-          pageBuilder: (context, state) =>
-              AppTransitions.cupertinoPage(MyDataScreen(), state),
-        ),
-        GoRoute(
-          path: AppRoutes.loanTerms,
-          pageBuilder: (context, state) =>
-              AppTransitions.cupertinoPage(LoanTermsScreen(), state),
-        ),
-        GoRoute(
-          path: AppRoutes.aboutUs,
-          pageBuilder: (context, state) =>
-              AppTransitions.cupertinoPage(AboutUsScreen(), state),
-        ),
-        GoRoute(
-          path: AppRoutes.documents,
-          pageBuilder: (context, state) =>
-              AppTransitions.cupertinoPage(DocumentsScreen(), state),
+              AppTransitions.cupertinoPage(HomeScreen(), state),
+          routes: [
+            GoRoute(
+              path: AppRoutes.getHomeRoutesPath(AppRoutes.paymentSchedule),
+              pageBuilder: (context, state) =>
+                  AppTransitions.cupertinoPage(PaymentScheduleScreen(), state),
+            ),
+            GoRoute(
+              path: AppRoutes.getHomeRoutesPath(AppRoutes.settings),
+              pageBuilder: (context, state) => AppTransitions.cupertinoPage(
+                BlocProvider(
+                  create: (context) => getIt.get<SettingsCubit>(),
+                  child: SettingsScreen(),
+                ),
+                state,
+              ),
+            ),
+            GoRoute(
+              path: AppRoutes.getHomeRoutesPath(AppRoutes.myData),
+              pageBuilder: (context, state) =>
+                  AppTransitions.cupertinoPage(MyDataScreen(), state),
+            ),
+            GoRoute(
+              path: AppRoutes.getHomeRoutesPath(AppRoutes.loanTerms),
+              pageBuilder: (context, state) => AppTransitions.cupertinoPage(
+                BlocProvider(
+                  create: (context) => getIt.get<LoanTermsCubit>(),
+                  child: LoanTermsScreen(),
+                ),
+                state,
+              ),
+            ),
+            GoRoute(
+              path: AppRoutes.getHomeRoutesPath(AppRoutes.aboutUs),
+              pageBuilder: (context, state) =>
+                  AppTransitions.cupertinoPage(AboutUsScreen(), state),
+            ),
+            GoRoute(
+              path: AppRoutes.getHomeRoutesPath(AppRoutes.documents),
+              pageBuilder: (context, state) =>
+                  AppTransitions.cupertinoPage(DocumentsScreen(), state),
+            ),
+          ],
         ),
       ],
     ),
@@ -89,7 +134,7 @@ final GoRouter router = GoRouter(
       child: Center(
         child: Text(
           'Ошибка навигации',
-          style: AppTextStyles.f20w500.copyWith(color: Colors.black),
+          style: AppTextStyles.f20w500.copyWith(color: Colors.red),
         ),
       ),
     ),

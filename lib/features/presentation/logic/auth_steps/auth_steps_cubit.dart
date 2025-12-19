@@ -4,15 +4,16 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/widgets.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:it_fin_cloaca/core/utils/app_validations.dart';
-import 'package:it_fin_cloaca/features/domain/entities/user/user_entity.dart';
 import 'package:it_fin_cloaca/features/domain/repository/auth_repo.dart';
+
+import '../../../../core/utils/app_text_input_formatter.dart';
 
 part 'auth_steps_state.dart';
 part 'auth_steps_cubit.freezed.dart';
 
 class AuthStepsCubit extends Cubit<AuthStepsState> {
   AuthStepsCubit(this._authRepository) : super(AuthStepsState());
-  final AuthRepository _authRepository;
+  final AuthRepo _authRepository;
 
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController smsController = TextEditingController();
@@ -21,41 +22,88 @@ class AuthStepsCubit extends Cubit<AuthStepsState> {
 
   final PageController pageController = PageController();
 
+  String get _phone =>
+      AppTextInputFormatter.getUnmaskedNumber(phoneController.text);
+
   Future<void> sendCode() async {
     emit(state.copyWith(loading: true));
-    await Future.delayed(const Duration(seconds: 2));
-    emit(state.copyWith(loading: false, effect: AuthEffect.startTimerAndGoSms));
+    await Future.delayed(Duration(seconds: 1));
+    await _authRepository
+        .sendSmsCode(_phone)
+        .then(
+          (result) => result.fold(
+            (l) => emit(state.copyWith(loading: false, error: l.message)),
+            (r) => emit(
+              state.copyWith(
+                loading: false,
+                effect: AuthEffect.startTimerAndGoSms,
+              ),
+            ),
+          ),
+        );
+
     _clearEffect();
   }
 
   Future<void> resendCode() async {
     emit(state.copyWith(resendLoading: true));
-    await Future.delayed(const Duration(seconds: 2));
-    emit(
-      state.copyWith(resendLoading: false, effect: AuthEffect.startTimerOnly),
-    );
+    await Future.delayed(Duration(seconds: 1));
+    await _authRepository
+        .sendSmsCode(_phone)
+        .then(
+          (result) => result.fold(
+            (l) => emit(state.copyWith(resendLoading: false, error: l.message)),
+            (r) => emit(
+              state.copyWith(
+                resendLoading: false,
+                effect: AuthEffect.startTimerOnly,
+              ),
+            ),
+          ),
+        );
+
     _clearEffect();
   }
 
   Future<void> loginOrReg() async {
     if (smsController.text.length != 4) return;
     emit(state.copyWith(loading: true));
-    await Future.delayed(const Duration(seconds: 2));
-    emit(state.copyWith(loading: false, effect: AuthEffect.goToReg));
+    await Future.delayed(Duration(seconds: 1));
+    await _authRepository
+        .verifySmsCode(_phone, smsController.text)
+        .then(
+          (result) => result.fold(
+            (l) => emit(state.copyWith(loading: false, error: l.message)),
+            (isRegistered) {
+              if (isRegistered) {
+                emit(
+                  state.copyWith(loading: false, effect: AuthEffect.loggedIn),
+                );
+              } else {
+                emit(
+                  state.copyWith(loading: false, effect: AuthEffect.goToReg),
+                );
+              }
+            },
+          ),
+        );
+
     _clearEffect();
   }
 
   Future<void> reg() async {
     emit(state.copyWith(loading: true));
-    await _authRepository.saveUser(
-      UserEntity(
-        phone: phoneController.text,
-        name: nameController.text,
-        birthDate: dateController.text,
-      ),
-    );
-    await Future.delayed(const Duration(seconds: 2));
-    emit(state.copyWith(loading: false, effect: AuthEffect.loggedIn));
+    await Future.delayed(Duration(seconds: 1));
+    await _authRepository
+        .registerUser(_phone, nameController.text, dateController.text)
+        .then(
+          (result) => result.fold(
+            (l) => emit(state.copyWith(loading: false, error: l.message)),
+            (r) => emit(
+              state.copyWith(loading: false, effect: AuthEffect.loggedIn),
+            ),
+          ),
+        );
   }
 
   Future<void> goToPage(int index) async {
@@ -125,7 +173,7 @@ class AuthStepsCubit extends Cubit<AuthStepsState> {
   }
 
   void _clearEffect() {
-    emit(state.copyWith(effect: null));
+    emit(state.copyWith(effect: null, error: ''));
   }
 
   @override
