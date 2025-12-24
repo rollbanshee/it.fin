@@ -1,5 +1,6 @@
-import 'package:it_fin_cloaca/core/logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../utils/app_logger.dart';
 
 class PrefsService {
   static late SharedPreferences _prefs;
@@ -7,15 +8,14 @@ class PrefsService {
   static Future<void> init() async {
     try {
       _prefs = await SharedPreferences.getInstance();
-    } catch (e, stack) {
-      log.e('Ошибка инициализации SharedPreferences: $e');
-      log.e(stack);
-      rethrow;
+    } catch (e, st) {
+      appLogger.e('PrefsService.clearData failed', error: e, stackTrace: st);
     }
   }
 
   Future<bool> saveData({required String key, required dynamic value}) async {
     try {
+      appLogger.d(value);
       if (value is String) {
         return await _prefs.setString(key, value);
       }
@@ -24,40 +24,49 @@ class PrefsService {
       if (value is List<String>) return await _prefs.setStringList(key, value);
 
       return await _prefs.setDouble(key, value);
-    } catch (e, stack) {
-      log.e('Ошибка при saveData($key): $e');
-      log.e(stack);
-      rethrow;
+    } catch (e, st) {
+      appLogger.e(
+        'PrefsService.saveData($key) failed',
+        error: e,
+        stackTrace: st,
+      );
+      return false;
     }
   }
 
   dynamic getData(String key) {
     try {
-      return _prefs.get(key);
-    } catch (e, stack) {
-      log.e('Ошибка при getData($key): $e');
-      log.e(stack);
-      rethrow;
+      final data = _prefs.get(key);
+      appLogger.d(data);
+      return data;
+    } catch (e, st) {
+      appLogger.e(
+        'PrefsService.getData($key) failed',
+        error: e,
+        stackTrace: st,
+      );
+      return null;
     }
   }
 
   Future removeData({required String key}) async {
     try {
       return await _prefs.remove(key);
-    } catch (e, stack) {
-      log.e('Ошибка при remove($key): $e');
-      log.e(stack);
-      rethrow;
+    } catch (e, st) {
+      appLogger.e(
+        'PrefsService.removeData($key) failed',
+        error: e,
+        stackTrace: st,
+      );
+      return false;
     }
   }
 
   Future clearData() async {
     try {
       await _prefs.clear();
-    } catch (e, stack) {
-      log.e('Ошибка при clear(): $e');
-      log.e(stack);
-      rethrow;
+    } catch (e, st) {
+      appLogger.e('PrefsService.clearData failed', error: e, stackTrace: st);
     }
   }
 }

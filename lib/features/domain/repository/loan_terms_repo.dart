@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 
-import '../../../core/error/exception.dart';
+import '../../../core/error/app_exception.dart';
 
 abstract class LoanTermsRepo {
-  Future<bool> isLoanTermsAccepted();
+  Future<Either<AppException, bool>> getLoanTermsAccepted();
   Future<Either<AppException, bool>> setLoanTermsAccepted();
 }

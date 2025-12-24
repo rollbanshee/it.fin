@@ -10,9 +10,6 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   phone: json['phone'] as String? ?? '',
   fio: json['fio'] as String? ?? '',
   birthDate: json['birth'] as String? ?? '',
-  order: json['order'] == null
-      ? null
-      : OrderModel.fromJson(json['order'] as Map<String, dynamic>),
   settings: json['settings'] == null
       ? const SettingsModel()
       : SettingsModel.fromJson(json['settings'] as Map<String, dynamic>),
@@ -21,14 +18,23 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
           ?.map((e) => CardModel.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
+  order: json['order'] == null
+      ? const OrderModel()
+      : OrderModel.fromJson(json['order'] as Map<String, dynamic>),
+  payments:
+      (json['payments'] as List<dynamic>?)
+          ?.map((e) => PaymentModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  isActiveLocal: json['isActiveLocal'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
     <String, dynamic>{
-      'phone': instance.phone,
       'fio': instance.fio,
       'birth': instance.birthDate,
-      'order': instance.order,
       'settings': instance.settings,
       'cards': instance.cards,
+      'order': instance.order,
+      'payments': instance.payments,
     };

@@ -5,10 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/di/get_it.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
-import 'package:it_fin_cloaca/core/router/redirect_service.dart';
 import 'package:it_fin_cloaca/core/theme/app_textstyles.dart';
+import 'package:it_fin_cloaca/features/data/models/user/user_model.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/documents/documents_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/loan_terms/loan_terms_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/my_data/my_data_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/payments_schedule/payments_schedule_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/settings/settings_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/splash/splash_cubit.dart';
@@ -17,6 +18,7 @@ import 'package:it_fin_cloaca/features/presentation/logic/home/home/home_cubit.d
 import 'package:it_fin_cloaca/features/presentation/logic/onboarding/onboarding_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/timer/timer_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/auth/auth_screen.dart';
+import 'package:it_fin_cloaca/features/presentation/pages/my_data/add_card_screen.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/my_data/my_data_screen.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/onboarding/onboarding_screen.dart';
 import 'package:it_fin_cloaca/features/presentation/pages/splash/splash_screen.dart';
@@ -26,7 +28,9 @@ import '../../features/presentation/pages/documents/documents_screen.dart';
 import '../../features/presentation/pages/home/home_screen.dart';
 import '../../features/presentation/pages/loan_terms/loan_terms_screen.dart';
 import '../../features/presentation/pages/payment_schedule/payment_schedule_screen.dart';
+import '../../features/presentation/pages/pdf_viewer/pdf_viewer_screen.dart';
 import '../../features/presentation/pages/settings/settings_screen.dart';
+import '../../features/presentation/pages/webview/webview_screen.dart';
 import '../theme/app_transitions.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -34,7 +38,6 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 final GoRouter router = GoRouter(
   initialLocation: AppRoutes.splash,
   navigatorKey: rootNavigatorKey,
-  redirect: (context, state) => getIt.get<RedirectService>().routeCheck(state),
   routes: [
     GoRoute(
       path: AppRoutes.splash,
@@ -63,6 +66,20 @@ final GoRouter router = GoRouter(
           ],
           child: AuthScreen(),
         ),
+        state,
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.webView,
+      pageBuilder: (context, state) => AppTransitions.cupertinoPage(
+        WebViewScreen(url: state.extra as String),
+        state,
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.pdfViewer,
+      pageBuilder: (context, state) => AppTransitions.cupertinoPage(
+        PdfViewerScreen(url: state.extra as String),
         state,
       ),
     ),
@@ -98,10 +115,28 @@ final GoRouter router = GoRouter(
                 state,
               ),
             ),
-            GoRoute(
-              path: AppRoutes.getHomeRoutesPath(AppRoutes.myData),
-              pageBuilder: (context, state) =>
-                  AppTransitions.cupertinoPage(MyDataScreen(), state),
+            ShellRoute(
+              builder: (context, state, child) {
+                return BlocProvider(
+                  create: (context) {
+                    final user = state.extra as UserModel?;
+                    return getIt.get<MyDataCubit>(param1: user);
+                  },
+                  child: child,
+                );
+              },
+              routes: [
+                GoRoute(
+                  path: AppRoutes.getHomeRoutesPath(AppRoutes.myData),
+                  pageBuilder: (context, state) =>
+                      AppTransitions.cupertinoPage(MyDataScreen(), state),
+                ),
+                GoRoute(
+                  path: AppRoutes.getHomeRoutesPath(AppRoutes.addCard),
+                  pageBuilder: (context, state) =>
+                      AppTransitions.cupertinoPage(AddCardScreen(), state),
+                ),
+              ],
             ),
             GoRoute(
               path: AppRoutes.getHomeRoutesPath(AppRoutes.loanTerms),

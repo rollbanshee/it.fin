@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:it_fin_cloaca/core/router/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/splash/splash_cubit.dart';
 
 import '../../../../core/customs/app_error_row.dart';
+import '../../../../core/di/get_it.dart';
+import '../../../../core/router/redirect_service.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -19,7 +21,10 @@ class SplashScreen extends StatelessWidget {
           child: Center(
             child: BlocConsumer<SplashCubit, SplashState>(
               listenWhen: (previous, current) => current is Ready,
-              listener: (context, state) => router.refresh(),
+              listener: (context, state) {
+                final route = getIt.get<RedirectService>().initRouteCheck();
+                context.go(route);
+              },
               builder: (context, state) => state.maybeWhen(
                 loading: () =>
                     CircularProgressIndicator(color: AppColors.mainPurple),

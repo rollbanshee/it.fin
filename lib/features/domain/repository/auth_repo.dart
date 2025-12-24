@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 
-import '../../../core/error/exception.dart';
+import '../../../core/error/app_exception.dart';
 
 abstract class AuthRepo {
   Future<Either<AppException, bool>> sendSmsCode(String phone);

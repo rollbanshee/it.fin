@@ -16,5 +16,5 @@ class AppAssets {
   static const fontInter = 'Inter';
 
   // JSON
-  static const String cloacaData = 'assets/json/cloaca.json';
+  static const String cloacaData = 'assets/json/cloaca_structure.json';
 }

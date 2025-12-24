@@ -17,9 +17,9 @@ class LoanTermsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final homeCubit = context.read<HomeCubit>();
     final loanTermsCubit = context.read<LoanTermsCubit>();
-    final calc = loanTermsCubit.calc;
+    final appInfo = loanTermsCubit.appInfo;
     final user = homeCubit.state.user;
-    final order = user!.order!;
+    final order = user.order;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -36,7 +36,7 @@ class LoanTermsScreen extends StatelessWidget {
                 Gap(30),
                 LoanParametersSection(phone: user.phone, order: order),
                 Gap(10),
-                RequiredTermsSection(order: order, calc: calc),
+                RequiredTermsSection(order: order, appInfo: appInfo),
                 Gap(20),
                 BlocConsumer<LoanTermsCubit, LoanTermsState>(
                   listenWhen: (p, c) => !p.accepted && c.accepted,

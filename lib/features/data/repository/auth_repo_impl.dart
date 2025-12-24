@@ -1,30 +1,33 @@
 import 'package:dartz/dartz.dart';
+import 'package:it_fin_cloaca/core/repo/base_repo.dart';
 import 'package:it_fin_cloaca/features/domain/repository/app_info_repo.dart';
 
-import '../../../core/error/exception.dart';
+import '../../../core/error/app_exception.dart';
 import '../../data/models/user/user_model.dart';
 import '../../domain/repository/auth_repo.dart';
-import '../../domain/repository/home_repo.dart';
+import '../datasources/local/auth_local_data_source.dart';
 import '../datasources/local/user_local_data_source.dart';
 
-class AuthRepoImpl implements AuthRepo {
-  AuthRepoImpl(this._local, this._appInfoRepo, this._homeRepo);
-  final UserLocalDataSource _local;
+class AuthRepoImpl with BaseRepo implements AuthRepo {
+  AuthRepoImpl(this._appInfoRepo, this._localUser, this._localAuth);
+  final UserLocalDataSource _localUser;
+  final AuthLocalDataSource _localAuth;
   final AppInfoRepo _appInfoRepo;
-  final HomeRepo _homeRepo;
+  final _someToken = 'someToken';
 
   @override
   Future<Either<AppException, bool>> sendSmsCode(String phone) async {
-    return _appInfoRepo.getAppInfo().then(
-      (result) => result.fold((e) => Left(e), (appInfo) {
-        if (phone == appInfo.regPhoneNumber ||
-            phone == appInfo.authPhoneNumber) {
-          return Right(true);
-        } else {
-          return Left(AppException('Данный номер не действителен'));
-        }
-      }),
-    );
+    return guardEither(() async {
+      final result = await _appInfoRepo.getAppInfo();
+      return result.fold(Left.new, (appInfo) {
+        final valid =
+            phone == appInfo.regPhoneNumber || phone == appInfo.authPhoneNumber;
+
+        return valid
+            ? const Right(true)
+            : Left(AppException('Данный номер не действителен'));
+      });
+    });
   }
 
   @override
@@ -32,34 +35,26 @@ class AuthRepoImpl implements AuthRepo {
     String phone,
     String code,
   ) async {
-    final result = await _appInfoRepo.getAppInfo();
-    if (result.isLeft()) return result as Left<AppException, bool>;
+    return guardEither(() async {
+      final result = await _appInfoRepo.getAppInfo();
 
-    final appInfo = result.getOrElse(() => throw UnimplementedError());
+      return result.fold(Left.new, (appInfo) async {
+        if (code != appInfo.authSmsCode) {
+          return Left(AppException('Неверный код подтверждения'));
+        }
+        final localUser = _localUser.getUser();
+        final hasLocalUser = localUser != null;
+        final isAuth = appInfo.authPhoneNumber.contains(phone);
 
-    if (code != appInfo.authSmsCode) {
-      return Left(AppException('Неверный код подтверждения'));
-    }
+        await _localAuth.saveToken(_someToken);
 
-    final isRegistered = appInfo.authPhoneNumber.contains(phone);
+        if (hasLocalUser) {
+          await _localUser.saveUser(localUser.copyWith(isActiveLocal: !isAuth));
+        }
 
-    if (isRegistered) {
-      final cached = _appInfoRepo.cached;
-      if (cached?.user != null) {
-        final user = UserModel(
-          phone: phone,
-          fio: cached!.user.fio,
-          birthDate: cached.user.birthDate,
-          cards: cached.user.cards,
-          order: cached.order,
-        );
-
-        await _local.saveUser(user);
-        _homeRepo.setCachedUser(user);
-      }
-    }
-
-    return Right(isRegistered);
+        return Right(isAuth || hasLocalUser);
+      });
+    });
   }
 
   @override
@@ -68,22 +63,16 @@ class AuthRepoImpl implements AuthRepo {
     String fio,
     String birthDate,
   ) async {
-    try {
-      final cards = _appInfoRepo.cached?.user.cards ?? [];
+    return guard(() async {
       final user = UserModel(
         phone: phone,
         fio: fio,
         birthDate: birthDate,
-        cards: cards,
-        order: null,
+        isActiveLocal: true,
       );
-
-      await _local.saveUser(user);
-      _homeRepo.setCachedUser(user);
-
-      return Right(true);
-    } catch (e) {
-      return Left(AppException('Ошибка регистрации пользователя'));
-    }
+      await _localAuth.saveToken(_someToken);
+      await _localUser.saveUser(user);
+      return true;
+    });
   }
 }

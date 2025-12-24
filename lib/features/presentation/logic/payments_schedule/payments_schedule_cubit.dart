@@ -18,7 +18,6 @@ class PaymentsScheduleCubit extends Cubit<PaymentsScheduleState> {
 
   Future<void> getPaymentSchedules() async {
     emit(PaymentsScheduleState.loading());
-    await Future.delayed(Duration(seconds: 2));
     final result = await _paymentsRepo.getPayments();
     result.fold(
       (l) => emit(PaymentsScheduleState.error(l.message)),

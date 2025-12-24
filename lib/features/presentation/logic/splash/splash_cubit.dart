@@ -2,8 +2,9 @@
 
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:it_fin_cloaca/core/error/exception.dart';
 import 'package:it_fin_cloaca/features/domain/repository/app_info_repo.dart';
+
+import '../../../../core/error/app_exception.dart';
 
 part 'splash_state.dart';
 part 'splash_cubit.freezed.dart';

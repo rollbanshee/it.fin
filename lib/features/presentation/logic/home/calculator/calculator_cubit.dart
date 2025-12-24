@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:it_fin_cloaca/core/customs/global_message.dart';
 import 'package:it_fin_cloaca/core/utils/app_constants.dart';
 import 'package:it_fin_cloaca/features/data/models/calculator/calc_model.dart';
+import 'package:it_fin_cloaca/features/data/models/user/user_model.dart';
 import 'package:it_fin_cloaca/features/domain/repository/app_info_repo.dart';
 import 'package:it_fin_cloaca/features/domain/repository/home_repo.dart';
 
@@ -26,14 +27,13 @@ class CalculatorCubit extends Cubit<CalculatorState> {
       state.refundAmount,
       state.deadline,
     );
-    await Future.delayed(const Duration(seconds: 2));
     result.fold(
       (e) {
         GlobalMessage.error(e.message);
         emit(state.copyWith(error: e.message, isLoading: false));
       },
       (user) {
-        emit(state.copyWith(isLoading: false));
+        emit(state.copyWith(user: user, isLoading: false));
       },
     );
   }

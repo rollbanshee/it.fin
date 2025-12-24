@@ -3,6 +3,7 @@ part of 'calculator_cubit.dart';
 @freezed
 abstract class CalculatorState with _$CalculatorState {
   const factory CalculatorState({
+    UserModel? user,
     @Default(0) double amount,
     @Default(0) double term,
     @Default(0) int refundAmount,

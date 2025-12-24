@@ -22,9 +22,7 @@ class PaymentScheduleScreen extends StatelessWidget {
         child: RefreshIndicator.adaptive(
           onRefresh: () => paymentsScheduleCubit.getPaymentSchedules(),
           child: CustomScrollView(
-            physics: AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
-            ),
+            physics: AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -45,19 +43,17 @@ class PaymentScheduleScreen extends StatelessWidget {
                             >(
                               builder: (context, state) {
                                 return state.maybeWhen(
-                                  loaded: (payments) => Column(
-                                    children: payments.isEmpty
-                                        ? [
-                                            Align(
-                                              alignment: Alignment.center,
-                                              child: Text(
-                                                'График платежей пуст',
-                                                textAlign: TextAlign.center,
-                                                style: AppTextStyles.f14w500,
-                                              ),
-                                            ),
-                                          ]
-                                        : payments
+                                  loaded: (payments) => payments.isEmpty
+                                      ? Align(
+                                          alignment: Alignment.center,
+                                          child: Text(
+                                            'Нет платежей',
+                                            textAlign: TextAlign.center,
+                                            style: AppTextStyles.f16w500,
+                                          ),
+                                        )
+                                      : Column(
+                                          children: payments
                                               .map(
                                                 (payment) => ToRightButton(
                                                   label: payment.title,
@@ -66,7 +62,7 @@ class PaymentScheduleScreen extends StatelessWidget {
                                                 ).padding(bottom: 10),
                                               )
                                               .toList(),
-                                  ),
+                                        ),
                                   loading: () => Align(
                                     alignment: Alignment.center,
                                     child: CircularProgressIndicator(),

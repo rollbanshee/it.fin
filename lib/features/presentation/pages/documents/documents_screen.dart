@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:it_fin_cloaca/core/customs/app_error_row.dart';
+import 'package:it_fin_cloaca/core/utils/app_constants.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/documents/documents_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/widgets/to_right_button.dart';
 import 'package:styled_widget/styled_widget.dart';
@@ -22,7 +23,7 @@ class DocumentsScreen extends StatelessWidget {
         child: RefreshIndicator.adaptive(
           onRefresh: () => docsCubit.getDocs(),
           child: CustomScrollView(
-            physics: AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+            physics: AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -57,7 +58,11 @@ class DocumentsScreen extends StatelessWidget {
                                               label: doc.title,
                                               height: null,
                                               innerPadding: EdgeInsets.all(25),
-                                              onPress: () {},
+                                              onPress: () =>
+                                                  AppConstants.urlNavigate(
+                                                    context,
+                                                    doc.url,
+                                                  ),
                                             ).padding(bottom: 10),
                                           )
                                           .toList(),

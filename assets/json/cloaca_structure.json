@@ -1,0 +1,79 @@
+{
+    "data": {
+        "cloaca_ver": "6.2",
+        "cloaca_build": "1",
+        "reg_phone_number": "79943423423",
+        "reg_sms_code": "2323",
+        "auth_phone_number": "79948234666",
+        "auth_sms_code": "2323",
+        "privacy_policy_url": "https://www.orimi.com/pdf-test.pdf",
+        "personal_data_url": "https://www.orimi.com/pdf-test.pdf",
+        "user": {
+            "fio": "Иванов Иван Иванович",
+            "birth": "12.03.1992",
+            "cards": [
+                {
+                    "number": "4321832132818329",
+                    "end_date": "12/31",
+                    "CVV": "589"
+                },
+                {
+                    "number": "1234832132814261",
+                    "end_date": "06/27",
+                    "CVV": "324"
+                }
+            ],
+            "order": {
+                "amount": "80000",
+                "percents": "800",
+                "order_number": "O172-784510",
+                "start_date": "18.08.2025",
+                "end_date": "17.08.2026",
+                "refund_amount": "80800",
+                "loan_terms_accepted": false
+            },
+            "payments": [
+                {
+                    "date": "19.08.2026",
+                    "amount": "2000"
+                },
+                {
+                    "date": "09.05.2026",
+                    "amount": "2000"
+                },
+                {
+                    "date": "10.04.2026",
+                    "amount": "2000"
+                }
+            ],
+            "settings": {
+                "notif_enabled": false
+            }
+        },
+        "contacts": {
+            "company_name": "ООО \"Имя Компании\"",
+            "inn": "123456789123",
+            "ogrn": "123456789123",
+            "email": "support@test.ru",
+            "phone_number": "79948934123",
+            "min_age": "18"
+        },
+        "calculator": {
+            "min_sum": 10000,
+            "max_sum": 100000,
+            "min_period": 61,
+            "max_period": 365,
+            "psk": 24
+        },
+        "docs": [
+            {
+                "title": "Правила предоставления микрозаймов",
+                "url": "https://www.orimi.com/pdf-test.pdf"
+            },
+            {
+                "title": "Стандартная форма заявления в финансовую организацию в электронном виде",
+                "url": "https://www.orimi.com/pdf-test.pdf"
+            }
+        ]
+    }
+}

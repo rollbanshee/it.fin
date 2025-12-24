@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:it_fin_cloaca/core/router/redirect_service.dart';
+import 'package:it_fin_cloaca/features/data/datasources/local/auth_local_data_source.dart';
 import 'package:it_fin_cloaca/features/data/datasources/local/onboarding_local_data_source.dart';
 import 'package:it_fin_cloaca/features/data/datasources/remote/app_info_remote_data_source.dart';
 import 'package:it_fin_cloaca/features/data/repository/documents_repo_impl.dart';
@@ -12,6 +13,7 @@ import 'package:it_fin_cloaca/features/domain/repository/home_repo.dart';
 import 'package:it_fin_cloaca/features/domain/repository/loan_terms_repo.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/documents/documents_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/loan_terms/loan_terms_cubit.dart';
+import 'package:it_fin_cloaca/features/presentation/logic/my_data/my_data_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/payments_schedule/payments_schedule_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/settings/settings_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/splash/splash_cubit.dart';
@@ -21,6 +23,7 @@ import 'package:it_fin_cloaca/features/presentation/logic/onboarding/onboarding_
 import 'package:it_fin_cloaca/features/presentation/logic/timer/timer_cubit.dart';
 
 import '../../features/data/datasources/local/user_local_data_source.dart';
+import '../../features/data/models/user/user_model.dart';
 import '../../features/data/repository/app_info_repo_impl.dart';
 import '../../features/data/repository/auth_repo_impl.dart';
 import '../../features/domain/repository/auth_repo.dart';
@@ -29,25 +32,33 @@ import '../../features/domain/repository/payments_repo.dart';
 import '../../features/domain/repository/settings_repo.dart';
 import '../../features/presentation/logic/auth_steps/auth_steps_cubit.dart';
 import '../data/local/prefs_service.dart';
+import '../data/remote/dio_factory.dart';
 
 final GetIt getIt = GetIt.instance;
 
 Future<void> initDI() async {
-  getIt.registerLazySingleton<PrefsService>(() => PrefsService());
+  getIt.registerLazySingleton(() => PrefsService());
+  getIt.registerLazySingleton(() => createDio());
 
   getIt.registerLazySingleton(() => OnboardingLocalDataSource(getIt()));
   getIt.registerLazySingleton<UserLocalDataSource>(
     () => UserLocalDataSourceImpl(getIt()),
   );
+  getIt.registerLazySingleton<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImpl(getIt()),
+  );
+
   getIt.registerLazySingleton<AppInfoRemoteDataSource>(
-    () => AppInfoRemoteDataSourceImpl(),
+    () => AppInfoRemoteDataSourceImpl(getIt()),
   );
 
   getIt.registerLazySingleton<AppInfoRepo>(() => AppInfoRepoImpl(getIt()));
   getIt.registerLazySingleton<AuthRepo>(
     () => AuthRepoImpl(getIt(), getIt(), getIt()),
   );
-  getIt.registerLazySingleton<HomeRepo>(() => HomeRepoImpl(getIt(), getIt()));
+  getIt.registerLazySingleton<HomeRepo>(
+    () => HomeRepoImpl(getIt(), getIt(), getIt()),
+  );
   getIt.registerLazySingleton<SettingsRepo>(
     () => SettingsRepoImpl(getIt(), getIt()),
   );
@@ -55,18 +66,22 @@ Future<void> initDI() async {
     () => LoanTermsRepoImpl(getIt(), getIt()),
   );
   getIt.registerLazySingleton<DocumentsRepo>(() => DocumentsRepoImpl(getIt()));
-  getIt.registerLazySingleton<PaymentsRepo>(() => PaymentsRepoImpl(getIt()));
+  getIt.registerLazySingleton<PaymentsRepo>(
+    () => PaymentsRepoImpl(getIt(), getIt()),
+  );
 
-  getIt.registerLazySingleton(() => RedirectService(getIt(), getIt(), getIt()));
-  getIt.registerFactory(() => HomeCubit(getIt()));
+  getIt.registerLazySingleton(() => RedirectService(getIt(), getIt()));
+  getIt.registerFactory(() => HomeCubit(getIt(), getIt()));
   getIt.registerFactory(() => SplashCubit(getIt()));
   getIt.registerFactory(() => AuthStepsCubit(getIt()));
   getIt.registerFactory(() => OnboardingCubit(getIt(), getIt()));
   getIt.registerFactory(() => CalculatorCubit(getIt(), getIt()));
+  getIt.registerFactoryParam<MyDataCubit, UserModel?, void>(
+    (user, _) => MyDataCubit(user, getIt()),
+  );
   getIt.registerFactory(() => SettingsCubit(getIt()));
   getIt.registerFactory(() => LoanTermsCubit(getIt(), getIt()));
   getIt.registerFactory(() => DocumentsCubit(getIt()));
   getIt.registerFactory(() => PaymentsScheduleCubit(getIt()));
-
   getIt.registerFactory(() => TimerCubit());
 }

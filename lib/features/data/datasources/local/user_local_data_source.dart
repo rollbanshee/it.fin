@@ -21,7 +21,7 @@ class UserLocalDataSourceImpl implements UserLocalDataSource {
   Future<bool> saveUser(UserModel user) async {
     return await prefs.saveData(
       key: _userKey,
-      value: jsonEncode(user.toJson()),
+      value: jsonEncode(user.toLocalJson()),
     );
   }
 
@@ -31,7 +31,7 @@ class UserLocalDataSourceImpl implements UserLocalDataSource {
     if (jsonString == null) return null;
     final Map<String, dynamic> json =
         jsonDecode(jsonString) as Map<String, dynamic>;
-    return UserModel.fromJson(json);
+    return UserModel.fromLocalJson(json);
   }
 
   @override

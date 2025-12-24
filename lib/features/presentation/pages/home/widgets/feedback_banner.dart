@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:gap/gap.dart';
+import 'package:it_fin_cloaca/core/utils/app_constants.dart';
 
 import '../../../../../core/customs/app_button.dart';
 import '../../../../../core/customs/app_container.dart';
@@ -8,7 +9,9 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_textstyles.dart';
 
 class FeedbackBanner extends StatelessWidget {
-  const FeedbackBanner({super.key});
+  final String email;
+  final String phone;
+  const FeedbackBanner({super.key, required this.email, required this.phone});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +43,7 @@ class FeedbackBanner extends StatelessWidget {
                 children: [
                   AppButton(
                     width: width / 2.3,
-                    onPress: () {},
+                    onPress: () => AppConstants.openEmail(email),
                     type: ButtonType.white,
                     text: 'Написать',
                     borderColor: AppColors.border,
@@ -48,7 +51,7 @@ class FeedbackBanner extends StatelessWidget {
                   Gap(10),
                   AppButton(
                     width: width / 2.3,
-                    onPress: () {},
+                    onPress: () => AppConstants.callPhone(phone),
                     text: 'Позвонить',
                   ),
                 ],

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CardModel {
 
- String get phone;@JsonKey(name: 'number') String get number;@JsonKey(name: 'end_date') String get endDate;@JsonKey(name: 'CVV') String get cvv;
+@JsonKey(name: 'number') String get number;@JsonKey(name: 'end_date') String get endDate;@JsonKey(name: 'CVV') String get cvv;
 /// Create a copy of CardModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CardModelCopyWith<CardModel> get copyWith => _$CardModelCopyWithImpl<CardModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardModel&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.number, number) || other.number == number)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.cvv, cvv) || other.cvv == cvv));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardModel&&(identical(other.number, number) || other.number == number)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.cvv, cvv) || other.cvv == cvv));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,phone,number,endDate,cvv);
+int get hashCode => Object.hash(runtimeType,number,endDate,cvv);
 
 @override
 String toString() {
-  return 'CardModel(phone: $phone, number: $number, endDate: $endDate, cvv: $cvv)';
+  return 'CardModel(number: $number, endDate: $endDate, cvv: $cvv)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CardModelCopyWith<$Res>  {
   factory $CardModelCopyWith(CardModel value, $Res Function(CardModel) _then) = _$CardModelCopyWithImpl;
 @useResult
 $Res call({
- String phone,@JsonKey(name: 'number') String number,@JsonKey(name: 'end_date') String endDate,@JsonKey(name: 'CVV') String cvv
+@JsonKey(name: 'number') String number,@JsonKey(name: 'end_date') String endDate,@JsonKey(name: 'CVV') String cvv
 });
 
 
@@ -65,10 +65,9 @@ class _$CardModelCopyWithImpl<$Res>
 
 /// Create a copy of CardModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phone = null,Object? number = null,Object? endDate = null,Object? cvv = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? number = null,Object? endDate = null,Object? cvv = null,}) {
   return _then(_self.copyWith(
-phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
+number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as String,endDate: null == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
 as String,cvv: null == cvv ? _self.cvv : cvv // ignore: cast_nullable_to_non_nullable
 as String,
@@ -156,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String phone, @JsonKey(name: 'number')  String number, @JsonKey(name: 'end_date')  String endDate, @JsonKey(name: 'CVV')  String cvv)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'number')  String number, @JsonKey(name: 'end_date')  String endDate, @JsonKey(name: 'CVV')  String cvv)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CardModel() when $default != null:
-return $default(_that.phone,_that.number,_that.endDate,_that.cvv);case _:
+return $default(_that.number,_that.endDate,_that.cvv);case _:
   return orElse();
 
 }
@@ -177,10 +176,10 @@ return $default(_that.phone,_that.number,_that.endDate,_that.cvv);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String phone, @JsonKey(name: 'number')  String number, @JsonKey(name: 'end_date')  String endDate, @JsonKey(name: 'CVV')  String cvv)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'number')  String number, @JsonKey(name: 'end_date')  String endDate, @JsonKey(name: 'CVV')  String cvv)  $default,) {final _that = this;
 switch (_that) {
 case _CardModel():
-return $default(_that.phone,_that.number,_that.endDate,_that.cvv);case _:
+return $default(_that.number,_that.endDate,_that.cvv);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +196,10 @@ return $default(_that.phone,_that.number,_that.endDate,_that.cvv);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String phone, @JsonKey(name: 'number')  String number, @JsonKey(name: 'end_date')  String endDate, @JsonKey(name: 'CVV')  String cvv)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'number')  String number, @JsonKey(name: 'end_date')  String endDate, @JsonKey(name: 'CVV')  String cvv)?  $default,) {final _that = this;
 switch (_that) {
 case _CardModel() when $default != null:
-return $default(_that.phone,_that.number,_that.endDate,_that.cvv);case _:
+return $default(_that.number,_that.endDate,_that.cvv);case _:
   return null;
 
 }
@@ -212,10 +211,9 @@ return $default(_that.phone,_that.number,_that.endDate,_that.cvv);case _:
 @JsonSerializable()
 
 class _CardModel implements CardModel {
-  const _CardModel({this.phone = '', @JsonKey(name: 'number') this.number = '', @JsonKey(name: 'end_date') this.endDate = '', @JsonKey(name: 'CVV') this.cvv = ''});
+  const _CardModel({@JsonKey(name: 'number') this.number = '', @JsonKey(name: 'end_date') this.endDate = '', @JsonKey(name: 'CVV') this.cvv = ''});
   factory _CardModel.fromJson(Map<String, dynamic> json) => _$CardModelFromJson(json);
 
-@override@JsonKey() final  String phone;
 @override@JsonKey(name: 'number') final  String number;
 @override@JsonKey(name: 'end_date') final  String endDate;
 @override@JsonKey(name: 'CVV') final  String cvv;
@@ -233,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardModel&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.number, number) || other.number == number)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.cvv, cvv) || other.cvv == cvv));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardModel&&(identical(other.number, number) || other.number == number)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.cvv, cvv) || other.cvv == cvv));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,phone,number,endDate,cvv);
+int get hashCode => Object.hash(runtimeType,number,endDate,cvv);
 
 @override
 String toString() {
-  return 'CardModel(phone: $phone, number: $number, endDate: $endDate, cvv: $cvv)';
+  return 'CardModel(number: $number, endDate: $endDate, cvv: $cvv)';
 }
 
 
@@ -253,7 +251,7 @@ abstract mixin class _$CardModelCopyWith<$Res> implements $CardModelCopyWith<$Re
   factory _$CardModelCopyWith(_CardModel value, $Res Function(_CardModel) _then) = __$CardModelCopyWithImpl;
 @override @useResult
 $Res call({
- String phone,@JsonKey(name: 'number') String number,@JsonKey(name: 'end_date') String endDate,@JsonKey(name: 'CVV') String cvv
+@JsonKey(name: 'number') String number,@JsonKey(name: 'end_date') String endDate,@JsonKey(name: 'CVV') String cvv
 });
 
 
@@ -270,10 +268,9 @@ class __$CardModelCopyWithImpl<$Res>
 
 /// Create a copy of CardModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phone = null,Object? number = null,Object? endDate = null,Object? cvv = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? number = null,Object? endDate = null,Object? cvv = null,}) {
   return _then(_CardModel(
-phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
+number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as String,endDate: null == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
 as String,cvv: null == cvv ? _self.cvv : cvv // ignore: cast_nullable_to_non_nullable
 as String,

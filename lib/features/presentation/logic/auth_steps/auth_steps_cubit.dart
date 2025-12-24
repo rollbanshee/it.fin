@@ -27,7 +27,6 @@ class AuthStepsCubit extends Cubit<AuthStepsState> {
 
   Future<void> sendCode() async {
     emit(state.copyWith(loading: true));
-    await Future.delayed(Duration(seconds: 1));
     await _authRepository
         .sendSmsCode(_phone)
         .then(
@@ -47,7 +46,6 @@ class AuthStepsCubit extends Cubit<AuthStepsState> {
 
   Future<void> resendCode() async {
     emit(state.copyWith(resendLoading: true));
-    await Future.delayed(Duration(seconds: 1));
     await _authRepository
         .sendSmsCode(_phone)
         .then(
@@ -68,7 +66,6 @@ class AuthStepsCubit extends Cubit<AuthStepsState> {
   Future<void> loginOrReg() async {
     if (smsController.text.length != 4) return;
     emit(state.copyWith(loading: true));
-    await Future.delayed(Duration(seconds: 1));
     await _authRepository
         .verifySmsCode(_phone, smsController.text)
         .then(
@@ -93,7 +90,6 @@ class AuthStepsCubit extends Cubit<AuthStepsState> {
 
   Future<void> reg() async {
     emit(state.copyWith(loading: true));
-    await Future.delayed(Duration(seconds: 1));
     await _authRepository
         .registerUser(_phone, nameController.text, dateController.text)
         .then(

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomeState {
 
- UserModel? get user; bool get loading; bool get logoutLoading; String get error; AppErrorType get errorType;
+ UserModel get user; bool get loading; bool get logoutLoading; bool get deleteProfileLoading; bool get logOut; AppException? get error;
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $HomeStateCopyWith<HomeState> get copyWith => _$HomeStateCopyWithImpl<HomeState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.user, user) || other.user == user)&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.logoutLoading, logoutLoading) || other.logoutLoading == logoutLoading)&&(identical(other.error, error) || other.error == error)&&(identical(other.errorType, errorType) || other.errorType == errorType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.user, user) || other.user == user)&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.logoutLoading, logoutLoading) || other.logoutLoading == logoutLoading)&&(identical(other.deleteProfileLoading, deleteProfileLoading) || other.deleteProfileLoading == deleteProfileLoading)&&(identical(other.logOut, logOut) || other.logOut == logOut)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user,loading,logoutLoading,error,errorType);
+int get hashCode => Object.hash(runtimeType,user,loading,logoutLoading,deleteProfileLoading,logOut,error);
 
 @override
 String toString() {
-  return 'HomeState(user: $user, loading: $loading, logoutLoading: $logoutLoading, error: $error, errorType: $errorType)';
+  return 'HomeState(user: $user, loading: $loading, logoutLoading: $logoutLoading, deleteProfileLoading: $deleteProfileLoading, logOut: $logOut, error: $error)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $HomeStateCopyWith<$Res>  {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) _then) = _$HomeStateCopyWithImpl;
 @useResult
 $Res call({
- UserModel? user, bool loading, bool logoutLoading, String error, AppErrorType errorType
+ UserModel user, bool loading, bool logoutLoading, bool deleteProfileLoading, bool logOut, AppException? error
 });
 
 
-$UserModelCopyWith<$Res>? get user;
+$UserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
@@ -62,26 +62,24 @@ class _$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? user = freezed,Object? loading = null,Object? logoutLoading = null,Object? error = null,Object? errorType = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? user = null,Object? loading = null,Object? logoutLoading = null,Object? deleteProfileLoading = null,Object? logOut = null,Object? error = freezed,}) {
   return _then(_self.copyWith(
-user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserModel?,loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as UserModel,loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,logoutLoading: null == logoutLoading ? _self.logoutLoading : logoutLoading // ignore: cast_nullable_to_non_nullable
-as bool,error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String,errorType: null == errorType ? _self.errorType : errorType // ignore: cast_nullable_to_non_nullable
-as AppErrorType,
+as bool,deleteProfileLoading: null == deleteProfileLoading ? _self.deleteProfileLoading : deleteProfileLoading // ignore: cast_nullable_to_non_nullable
+as bool,logOut: null == logOut ? _self.logOut : logOut // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as AppException?,
   ));
 }
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserModelCopyWith<$Res>? get user {
-    if (_self.user == null) {
-    return null;
-  }
-
-  return $UserModelCopyWith<$Res>(_self.user!, (value) {
+$UserModelCopyWith<$Res> get user {
+  
+  return $UserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
@@ -166,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserModel? user,  bool loading,  bool logoutLoading,  String error,  AppErrorType errorType)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserModel user,  bool loading,  bool logoutLoading,  bool deleteProfileLoading,  bool logOut,  AppException? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.user,_that.loading,_that.logoutLoading,_that.error,_that.errorType);case _:
+return $default(_that.user,_that.loading,_that.logoutLoading,_that.deleteProfileLoading,_that.logOut,_that.error);case _:
   return orElse();
 
 }
@@ -187,10 +185,10 @@ return $default(_that.user,_that.loading,_that.logoutLoading,_that.error,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserModel? user,  bool loading,  bool logoutLoading,  String error,  AppErrorType errorType)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserModel user,  bool loading,  bool logoutLoading,  bool deleteProfileLoading,  bool logOut,  AppException? error)  $default,) {final _that = this;
 switch (_that) {
 case _HomeState():
-return $default(_that.user,_that.loading,_that.logoutLoading,_that.error,_that.errorType);case _:
+return $default(_that.user,_that.loading,_that.logoutLoading,_that.deleteProfileLoading,_that.logOut,_that.error);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +205,10 @@ return $default(_that.user,_that.loading,_that.logoutLoading,_that.error,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserModel? user,  bool loading,  bool logoutLoading,  String error,  AppErrorType errorType)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserModel user,  bool loading,  bool logoutLoading,  bool deleteProfileLoading,  bool logOut,  AppException? error)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.user,_that.loading,_that.logoutLoading,_that.error,_that.errorType);case _:
+return $default(_that.user,_that.loading,_that.logoutLoading,_that.deleteProfileLoading,_that.logOut,_that.error);case _:
   return null;
 
 }
@@ -222,14 +220,15 @@ return $default(_that.user,_that.loading,_that.logoutLoading,_that.error,_that.e
 
 
 class _HomeState implements HomeState {
-  const _HomeState({this.user, this.loading = false, this.logoutLoading = false, this.error = '', this.errorType = AppErrorType.unknown});
+  const _HomeState({this.user = const UserModel(), this.loading = false, this.logoutLoading = false, this.deleteProfileLoading = false, this.logOut = false, this.error});
   
 
-@override final  UserModel? user;
+@override@JsonKey() final  UserModel user;
 @override@JsonKey() final  bool loading;
 @override@JsonKey() final  bool logoutLoading;
-@override@JsonKey() final  String error;
-@override@JsonKey() final  AppErrorType errorType;
+@override@JsonKey() final  bool deleteProfileLoading;
+@override@JsonKey() final  bool logOut;
+@override final  AppException? error;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -241,16 +240,16 @@ _$HomeStateCopyWith<_HomeState> get copyWith => __$HomeStateCopyWithImpl<_HomeSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.user, user) || other.user == user)&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.logoutLoading, logoutLoading) || other.logoutLoading == logoutLoading)&&(identical(other.error, error) || other.error == error)&&(identical(other.errorType, errorType) || other.errorType == errorType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.user, user) || other.user == user)&&(identical(other.loading, loading) || other.loading == loading)&&(identical(other.logoutLoading, logoutLoading) || other.logoutLoading == logoutLoading)&&(identical(other.deleteProfileLoading, deleteProfileLoading) || other.deleteProfileLoading == deleteProfileLoading)&&(identical(other.logOut, logOut) || other.logOut == logOut)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user,loading,logoutLoading,error,errorType);
+int get hashCode => Object.hash(runtimeType,user,loading,logoutLoading,deleteProfileLoading,logOut,error);
 
 @override
 String toString() {
-  return 'HomeState(user: $user, loading: $loading, logoutLoading: $logoutLoading, error: $error, errorType: $errorType)';
+  return 'HomeState(user: $user, loading: $loading, logoutLoading: $logoutLoading, deleteProfileLoading: $deleteProfileLoading, logOut: $logOut, error: $error)';
 }
 
 
@@ -261,11 +260,11 @@ abstract mixin class _$HomeStateCopyWith<$Res> implements $HomeStateCopyWith<$Re
   factory _$HomeStateCopyWith(_HomeState value, $Res Function(_HomeState) _then) = __$HomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- UserModel? user, bool loading, bool logoutLoading, String error, AppErrorType errorType
+ UserModel user, bool loading, bool logoutLoading, bool deleteProfileLoading, bool logOut, AppException? error
 });
 
 
-@override $UserModelCopyWith<$Res>? get user;
+@override $UserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
@@ -278,14 +277,15 @@ class __$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? user = freezed,Object? loading = null,Object? logoutLoading = null,Object? error = null,Object? errorType = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? user = null,Object? loading = null,Object? logoutLoading = null,Object? deleteProfileLoading = null,Object? logOut = null,Object? error = freezed,}) {
   return _then(_HomeState(
-user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserModel?,loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as UserModel,loading: null == loading ? _self.loading : loading // ignore: cast_nullable_to_non_nullable
 as bool,logoutLoading: null == logoutLoading ? _self.logoutLoading : logoutLoading // ignore: cast_nullable_to_non_nullable
-as bool,error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String,errorType: null == errorType ? _self.errorType : errorType // ignore: cast_nullable_to_non_nullable
-as AppErrorType,
+as bool,deleteProfileLoading: null == deleteProfileLoading ? _self.deleteProfileLoading : deleteProfileLoading // ignore: cast_nullable_to_non_nullable
+as bool,logOut: null == logOut ? _self.logOut : logOut // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as AppException?,
   ));
 }
 
@@ -293,12 +293,9 @@ as AppErrorType,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserModelCopyWith<$Res>? get user {
-    if (_self.user == null) {
-    return null;
-  }
-
-  return $UserModelCopyWith<$Res>(_self.user!, (value) {
+$UserModelCopyWith<$Res> get user {
+  
+  return $UserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }

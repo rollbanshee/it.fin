@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CalculatorState {
 
- double get amount; double get term; int get refundAmount; DateTime? get deadline; bool get isLoading; String get error; CalcModel get calc;
+ UserModel? get user; double get amount; double get term; int get refundAmount; DateTime? get deadline; bool get isLoading; String get error; CalcModel get calc;
 /// Create a copy of CalculatorState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $CalculatorStateCopyWith<CalculatorState> get copyWith => _$CalculatorStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CalculatorState&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.term, term) || other.term == term)&&(identical(other.refundAmount, refundAmount) || other.refundAmount == refundAmount)&&(identical(other.deadline, deadline) || other.deadline == deadline)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error)&&(identical(other.calc, calc) || other.calc == calc));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CalculatorState&&(identical(other.user, user) || other.user == user)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.term, term) || other.term == term)&&(identical(other.refundAmount, refundAmount) || other.refundAmount == refundAmount)&&(identical(other.deadline, deadline) || other.deadline == deadline)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error)&&(identical(other.calc, calc) || other.calc == calc));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,amount,term,refundAmount,deadline,isLoading,error,calc);
+int get hashCode => Object.hash(runtimeType,user,amount,term,refundAmount,deadline,isLoading,error,calc);
 
 @override
 String toString() {
-  return 'CalculatorState(amount: $amount, term: $term, refundAmount: $refundAmount, deadline: $deadline, isLoading: $isLoading, error: $error, calc: $calc)';
+  return 'CalculatorState(user: $user, amount: $amount, term: $term, refundAmount: $refundAmount, deadline: $deadline, isLoading: $isLoading, error: $error, calc: $calc)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $CalculatorStateCopyWith<$Res>  {
   factory $CalculatorStateCopyWith(CalculatorState value, $Res Function(CalculatorState) _then) = _$CalculatorStateCopyWithImpl;
 @useResult
 $Res call({
- double amount, double term, int refundAmount, DateTime? deadline, bool isLoading, String error, CalcModel calc
+ UserModel? user, double amount, double term, int refundAmount, DateTime? deadline, bool isLoading, String error, CalcModel calc
 });
 
 
-$CalcModelCopyWith<$Res> get calc;
+$UserModelCopyWith<$Res>? get user;$CalcModelCopyWith<$Res> get calc;
 
 }
 /// @nodoc
@@ -62,9 +62,10 @@ class _$CalculatorStateCopyWithImpl<$Res>
 
 /// Create a copy of CalculatorState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? amount = null,Object? term = null,Object? refundAmount = null,Object? deadline = freezed,Object? isLoading = null,Object? error = null,Object? calc = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? user = freezed,Object? amount = null,Object? term = null,Object? refundAmount = null,Object? deadline = freezed,Object? isLoading = null,Object? error = null,Object? calc = null,}) {
   return _then(_self.copyWith(
-amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as UserModel?,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as double,term: null == term ? _self.term : term // ignore: cast_nullable_to_non_nullable
 as double,refundAmount: null == refundAmount ? _self.refundAmount : refundAmount // ignore: cast_nullable_to_non_nullable
 as int,deadline: freezed == deadline ? _self.deadline : deadline // ignore: cast_nullable_to_non_nullable
@@ -75,6 +76,18 @@ as CalcModel,
   ));
 }
 /// Create a copy of CalculatorState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserModelCopyWith<$Res>? get user {
+    if (_self.user == null) {
+    return null;
+  }
+
+  return $UserModelCopyWith<$Res>(_self.user!, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}/// Create a copy of CalculatorState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -165,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double amount,  double term,  int refundAmount,  DateTime? deadline,  bool isLoading,  String error,  CalcModel calc)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserModel? user,  double amount,  double term,  int refundAmount,  DateTime? deadline,  bool isLoading,  String error,  CalcModel calc)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CalculatorState() when $default != null:
-return $default(_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.isLoading,_that.error,_that.calc);case _:
+return $default(_that.user,_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.isLoading,_that.error,_that.calc);case _:
   return orElse();
 
 }
@@ -186,10 +199,10 @@ return $default(_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double amount,  double term,  int refundAmount,  DateTime? deadline,  bool isLoading,  String error,  CalcModel calc)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserModel? user,  double amount,  double term,  int refundAmount,  DateTime? deadline,  bool isLoading,  String error,  CalcModel calc)  $default,) {final _that = this;
 switch (_that) {
 case _CalculatorState():
-return $default(_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.isLoading,_that.error,_that.calc);case _:
+return $default(_that.user,_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.isLoading,_that.error,_that.calc);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +219,10 @@ return $default(_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double amount,  double term,  int refundAmount,  DateTime? deadline,  bool isLoading,  String error,  CalcModel calc)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserModel? user,  double amount,  double term,  int refundAmount,  DateTime? deadline,  bool isLoading,  String error,  CalcModel calc)?  $default,) {final _that = this;
 switch (_that) {
 case _CalculatorState() when $default != null:
-return $default(_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.isLoading,_that.error,_that.calc);case _:
+return $default(_that.user,_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.isLoading,_that.error,_that.calc);case _:
   return null;
 
 }
@@ -221,9 +234,10 @@ return $default(_that.amount,_that.term,_that.refundAmount,_that.deadline,_that.
 
 
 class _CalculatorState implements CalculatorState {
-  const _CalculatorState({this.amount = 0, this.term = 0, this.refundAmount = 0, this.deadline, this.isLoading = false, this.error = '', this.calc = const CalcModel()});
+  const _CalculatorState({this.user, this.amount = 0, this.term = 0, this.refundAmount = 0, this.deadline, this.isLoading = false, this.error = '', this.calc = const CalcModel()});
   
 
+@override final  UserModel? user;
 @override@JsonKey() final  double amount;
 @override@JsonKey() final  double term;
 @override@JsonKey() final  int refundAmount;
@@ -242,16 +256,16 @@ _$CalculatorStateCopyWith<_CalculatorState> get copyWith => __$CalculatorStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CalculatorState&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.term, term) || other.term == term)&&(identical(other.refundAmount, refundAmount) || other.refundAmount == refundAmount)&&(identical(other.deadline, deadline) || other.deadline == deadline)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error)&&(identical(other.calc, calc) || other.calc == calc));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CalculatorState&&(identical(other.user, user) || other.user == user)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.term, term) || other.term == term)&&(identical(other.refundAmount, refundAmount) || other.refundAmount == refundAmount)&&(identical(other.deadline, deadline) || other.deadline == deadline)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error)&&(identical(other.calc, calc) || other.calc == calc));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,amount,term,refundAmount,deadline,isLoading,error,calc);
+int get hashCode => Object.hash(runtimeType,user,amount,term,refundAmount,deadline,isLoading,error,calc);
 
 @override
 String toString() {
-  return 'CalculatorState(amount: $amount, term: $term, refundAmount: $refundAmount, deadline: $deadline, isLoading: $isLoading, error: $error, calc: $calc)';
+  return 'CalculatorState(user: $user, amount: $amount, term: $term, refundAmount: $refundAmount, deadline: $deadline, isLoading: $isLoading, error: $error, calc: $calc)';
 }
 
 
@@ -262,11 +276,11 @@ abstract mixin class _$CalculatorStateCopyWith<$Res> implements $CalculatorState
   factory _$CalculatorStateCopyWith(_CalculatorState value, $Res Function(_CalculatorState) _then) = __$CalculatorStateCopyWithImpl;
 @override @useResult
 $Res call({
- double amount, double term, int refundAmount, DateTime? deadline, bool isLoading, String error, CalcModel calc
+ UserModel? user, double amount, double term, int refundAmount, DateTime? deadline, bool isLoading, String error, CalcModel calc
 });
 
 
-@override $CalcModelCopyWith<$Res> get calc;
+@override $UserModelCopyWith<$Res>? get user;@override $CalcModelCopyWith<$Res> get calc;
 
 }
 /// @nodoc
@@ -279,9 +293,10 @@ class __$CalculatorStateCopyWithImpl<$Res>
 
 /// Create a copy of CalculatorState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? amount = null,Object? term = null,Object? refundAmount = null,Object? deadline = freezed,Object? isLoading = null,Object? error = null,Object? calc = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? user = freezed,Object? amount = null,Object? term = null,Object? refundAmount = null,Object? deadline = freezed,Object? isLoading = null,Object? error = null,Object? calc = null,}) {
   return _then(_CalculatorState(
-amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as UserModel?,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as double,term: null == term ? _self.term : term // ignore: cast_nullable_to_non_nullable
 as double,refundAmount: null == refundAmount ? _self.refundAmount : refundAmount // ignore: cast_nullable_to_non_nullable
 as int,deadline: freezed == deadline ? _self.deadline : deadline // ignore: cast_nullable_to_non_nullable
@@ -293,6 +308,18 @@ as CalcModel,
 }
 
 /// Create a copy of CalculatorState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserModelCopyWith<$Res>? get user {
+    if (_self.user == null) {
+    return null;
+  }
+
+  return $UserModelCopyWith<$Res>(_self.user!, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}/// Create a copy of CalculatorState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

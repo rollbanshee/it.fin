@@ -21,8 +21,12 @@ class CalculatorContainer extends StatelessWidget {
       create: (context) => getIt.get<CalculatorCubit>(),
       child: BlocConsumer<CalculatorCubit, CalculatorState>(
         listenWhen: (previous, current) =>
-            previous.isLoading != current.isLoading && current.error.isEmpty,
-        listener: (context, state) => context.read<HomeCubit>().refreshUser(),
+            previous.isLoading &&
+            !current.isLoading &&
+            current.error.isEmpty &&
+            current.user != null,
+        listener: (context, state) =>
+            context.read<HomeCubit>().refreshUser(user: state.user),
         builder: (context, state) {
           final calcCubit = context.read<CalculatorCubit>();
           final amount = state.amount;

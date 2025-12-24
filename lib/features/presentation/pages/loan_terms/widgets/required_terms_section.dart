@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:it_fin_cloaca/features/data/models/calculator/calc_model.dart';
+import 'package:it_fin_cloaca/features/data/models/app_info/app_info_model.dart';
 import 'package:it_fin_cloaca/features/data/models/order/order_model.dart';
 
 import '../../../../../core/customs/app_container.dart';
@@ -10,15 +10,17 @@ import '../../../widgets/paragraph_richtext.dart';
 
 class RequiredTermsSection extends StatelessWidget {
   final OrderModel order;
-  final CalcModel calc;
+  final AppInfoModel appInfo;
   const RequiredTermsSection({
     super.key,
     required this.order,
-    required this.calc,
+    required this.appInfo,
   });
 
   @override
   Widget build(BuildContext context) {
+    final calc = appInfo.calculator;
+    final contacts = appInfo.contacts;
     return AppContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -27,12 +29,12 @@ class RequiredTermsSection extends StatelessWidget {
           Gap(20),
           BlackSmallTextsRow(
             title1: 'Минимальный возраст заемщика:',
-            title2: '18 лет',
+            title2: '${contacts.minAge} лет',
           ),
           Gap(5),
           BlackSmallTextsRow(
             title1: 'Процентная ставка (APR):',
-            title2: '${order.psk}% годовых',
+            title2: '${calc.psk}% годовых',
           ),
           Gap(5),
           BlackSmallTextsRow(
@@ -59,12 +61,12 @@ class RequiredTermsSection extends StatelessWidget {
           ParagraphRichText(
             title1: 'Займ предоставляет:',
             title2:
-                'ООО "Имя Компании "АБВ"\n(ИНН 123456789123, ОГРН 1234567890123)',
+                '${contacts.companyName}\n(ИНН ${contacts.inn}, ОГРН ${contacts.ogrn})',
           ),
           Gap(20),
           ParagraphRichText(
             title1: 'Контакты:',
-            title2: 'support@test.ru\n+7 (000) 000-00-00',
+            title2: '${contacts.email}\n+${contacts.phoneNumber}',
           ),
         ],
       ),

@@ -14,6 +14,9 @@ class AppTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final String? errorText;
   final Function(String v)? onChanged;
+  final double vpadding;
+  final double hpadding;
+  final bool obscureText;
   const AppTextField({
     super.key,
     required this.controller,
@@ -23,6 +26,9 @@ class AppTextField extends StatelessWidget {
     this.keyboardType = TextInputType.number,
     this.errorText,
     this.onChanged,
+    this.vpadding = 14,
+    this.hpadding = 12,
+    this.obscureText = false,
   });
 
   @override
@@ -53,10 +59,14 @@ class AppTextField extends StatelessWidget {
           keyboardType: keyboardType,
           inputFormatters: formatters,
           style: AppTextStyles.f16w500,
+          obscureText: obscureText,
           onChanged: onChanged,
           decoration: InputDecoration(
             isDense: true,
-            contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+            contentPadding: EdgeInsets.symmetric(
+              vertical: vpadding,
+              horizontal: hpadding,
+            ),
             hintStyle: AppTextStyles.f16w400.copyWith(
               color: isError ? Colors.red : AppColors.lightText,
             ),

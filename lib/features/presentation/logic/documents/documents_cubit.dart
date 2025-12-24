@@ -17,7 +17,6 @@ class DocumentsCubit extends Cubit<DocumentsState> {
 
   Future<void> getDocs() async {
     emit(DocumentsState.loading());
-    await Future.delayed(Duration(seconds: 2));
     final result = await _documentsRepo.getDocs();
     result.fold(
       (l) => emit(DocumentsState.error(l.message)),

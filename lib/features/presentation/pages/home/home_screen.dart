@@ -4,12 +4,12 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:it_fin_cloaca/core/customs/app_button.dart';
 import 'package:it_fin_cloaca/core/customs/app_policy_and_version.dart';
-import 'package:it_fin_cloaca/core/error/exception.dart';
 import 'package:it_fin_cloaca/core/router/app_routes.dart';
 import 'package:it_fin_cloaca/core/theme/app_colors.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/home/home/home_cubit.dart';
 import 'package:styled_widget/styled_widget.dart';
 
+import '../../../../core/error/app_exception.dart';
 import '../../widgets/user_name_section.dart';
 import 'containers/active_loan_container.dart';
 import 'containers/calculator_container.dart';
@@ -23,6 +23,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final homeCubit = context.read<HomeCubit>();
+    final email = homeCubit.appInfo.contacts.email;
+    final phone = homeCubit.appInfo.contacts.phoneNumber;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -36,16 +38,23 @@ class HomeScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(25),
                   child: BlocConsumer<HomeCubit, HomeState>(
+                    listenWhen: (previous, current) =>
+                        current.error != null || current.logOut,
                     listener: (context, state) {
-                      if (state.errorType == AppErrorType.unauthorized) {
+                      final error = state.error;
+                      if (error != null &&
+                          error.type == AppErrorType.unauthorized) {
                         homeCubit.logOut();
+                        return;
+                      }
+                      if (state.logOut) {
+                        context.go(AppRoutes.auth);
                       }
                     },
                     builder: (context, state) {
                       final user = state.user;
-                      final fio = user?.fio ?? '';
-                      final order = user?.order;
-
+                      final fio = user.fio;
+                      final order = user.order;
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -60,11 +69,30 @@ class HomeScreen extends StatelessWidget {
                             )
                           else ...[
                             if (fio.isNotEmpty) UserNameSection(fio: fio),
-                            order != null
-                                ? ActiveLoanContainer(
-                                    order: order,
-                                  ).padding(top: 30)
-                                : CalculatorContainer().padding(top: 15),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 250),
+                              layoutBuilder: (currentChild, previousChildren) {
+                                return Stack(
+                                  alignment: Alignment.topCenter,
+                                  children: [
+                                    ...previousChildren,
+                                    if (currentChild != null) currentChild,
+                                  ],
+                                );
+                              },
+                              child: order.orderNumber.isNotEmpty
+                                  ? KeyedSubtree(
+                                      key: const ValueKey('active'),
+                                      child: ActiveLoanContainer(
+                                        order: order,
+                                      ).padding(top: 30),
+                                    )
+                                  : KeyedSubtree(
+                                      key: const ValueKey('calc'),
+                                      child: const CalculatorContainer()
+                                          .padding(top: 15),
+                                    ),
+                            ),
                             Gap(15),
                             ToRightButton(
                               label: 'График платежей',
@@ -82,9 +110,10 @@ class HomeScreen extends StatelessWidget {
                             Gap(10),
                             ToRightButton(
                               label: 'Мои данные',
-                              onPress: () => context.push(AppRoutes.myData),
+                              onPress: () =>
+                                  context.push(AppRoutes.myData, extra: user),
                             ),
-                            if (order != null) ...[
+                            if (order.orderNumber.isNotEmpty) ...[
                               Gap(10),
                               ToRightButton(
                                 label: 'Условия займа',
@@ -105,10 +134,11 @@ class HomeScreen extends StatelessWidget {
                             Gap(40),
                             AppButton(
                               onPress: () => context.read<HomeCubit>().logOut(),
+                              isLoading: state.logoutLoading,
                               text: 'Выйти из профиля',
                             ),
                             Gap(40),
-                            FeedbackBanner(),
+                            FeedbackBanner(email: email, phone: phone),
                             Gap(40),
                           ],
                           AppPolicyAndVersion(),

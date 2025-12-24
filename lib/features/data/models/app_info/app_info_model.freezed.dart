@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppInfoModel {
 
-@JsonKey(name: 'cloaca_ver') String get name;@JsonKey(name: 'cloaca_build') String get build;@JsonKey(name: 'min_percent') int get minPercent;@JsonKey(name: 'max_percent') int get maxPercent;@JsonKey(name: 'min_period') int get minPeriod;@JsonKey(name: 'max_period') int get maxPeriod;@JsonKey(name: 'reg_phone_number') String get regPhoneNumber;@JsonKey(name: 'reg_sms_code') String get regSmsCode;@JsonKey(name: 'auth_phone_number') String get authPhoneNumber;@JsonKey(name: 'auth_sms_code') String get authSmsCode;@JsonKey(name: 'me') UserModel get user;@JsonKey(name: 'order') OrderModel get order;@JsonKey(name: 'calculator') CalcModel get calculator;@JsonKey(name: 'docs') List<DocModel> get docs;@JsonKey(name: 'payments') List<PaymentModel> get payments;
+@JsonKey(name: 'cloaca_ver') String get name;@JsonKey(name: 'cloaca_build') String get build;@JsonKey(name: 'reg_phone_number') String get regPhoneNumber;@JsonKey(name: 'reg_sms_code') String get regSmsCode;@JsonKey(name: 'auth_phone_number') String get authPhoneNumber;@JsonKey(name: 'auth_sms_code') String get authSmsCode;@JsonKey(name: 'privacy_policy_url') String get privacyPolicyUrl;@JsonKey(name: 'personal_data_url') String get personalDataUrl;@JsonKey(name: 'user') UserModel get user;@JsonKey(name: 'contacts') ContactsModel get contacts;@JsonKey(name: 'calculator') CalcModel get calculator;@JsonKey(name: 'docs') List<DocModel> get docs;
 /// Create a copy of AppInfoModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $AppInfoModelCopyWith<AppInfoModel> get copyWith => _$AppInfoModelCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.build, build) || other.build == build)&&(identical(other.minPercent, minPercent) || other.minPercent == minPercent)&&(identical(other.maxPercent, maxPercent) || other.maxPercent == maxPercent)&&(identical(other.minPeriod, minPeriod) || other.minPeriod == minPeriod)&&(identical(other.maxPeriod, maxPeriod) || other.maxPeriod == maxPeriod)&&(identical(other.regPhoneNumber, regPhoneNumber) || other.regPhoneNumber == regPhoneNumber)&&(identical(other.regSmsCode, regSmsCode) || other.regSmsCode == regSmsCode)&&(identical(other.authPhoneNumber, authPhoneNumber) || other.authPhoneNumber == authPhoneNumber)&&(identical(other.authSmsCode, authSmsCode) || other.authSmsCode == authSmsCode)&&(identical(other.user, user) || other.user == user)&&(identical(other.order, order) || other.order == order)&&(identical(other.calculator, calculator) || other.calculator == calculator)&&const DeepCollectionEquality().equals(other.docs, docs)&&const DeepCollectionEquality().equals(other.payments, payments));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.build, build) || other.build == build)&&(identical(other.regPhoneNumber, regPhoneNumber) || other.regPhoneNumber == regPhoneNumber)&&(identical(other.regSmsCode, regSmsCode) || other.regSmsCode == regSmsCode)&&(identical(other.authPhoneNumber, authPhoneNumber) || other.authPhoneNumber == authPhoneNumber)&&(identical(other.authSmsCode, authSmsCode) || other.authSmsCode == authSmsCode)&&(identical(other.privacyPolicyUrl, privacyPolicyUrl) || other.privacyPolicyUrl == privacyPolicyUrl)&&(identical(other.personalDataUrl, personalDataUrl) || other.personalDataUrl == personalDataUrl)&&(identical(other.user, user) || other.user == user)&&(identical(other.contacts, contacts) || other.contacts == contacts)&&(identical(other.calculator, calculator) || other.calculator == calculator)&&const DeepCollectionEquality().equals(other.docs, docs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,build,minPercent,maxPercent,minPeriod,maxPeriod,regPhoneNumber,regSmsCode,authPhoneNumber,authSmsCode,user,order,calculator,const DeepCollectionEquality().hash(docs),const DeepCollectionEquality().hash(payments));
+int get hashCode => Object.hash(runtimeType,name,build,regPhoneNumber,regSmsCode,authPhoneNumber,authSmsCode,privacyPolicyUrl,personalDataUrl,user,contacts,calculator,const DeepCollectionEquality().hash(docs));
 
 @override
 String toString() {
-  return 'AppInfoModel(name: $name, build: $build, minPercent: $minPercent, maxPercent: $maxPercent, minPeriod: $minPeriod, maxPeriod: $maxPeriod, regPhoneNumber: $regPhoneNumber, regSmsCode: $regSmsCode, authPhoneNumber: $authPhoneNumber, authSmsCode: $authSmsCode, user: $user, order: $order, calculator: $calculator, docs: $docs, payments: $payments)';
+  return 'AppInfoModel(name: $name, build: $build, regPhoneNumber: $regPhoneNumber, regSmsCode: $regSmsCode, authPhoneNumber: $authPhoneNumber, authSmsCode: $authSmsCode, privacyPolicyUrl: $privacyPolicyUrl, personalDataUrl: $personalDataUrl, user: $user, contacts: $contacts, calculator: $calculator, docs: $docs)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $AppInfoModelCopyWith<$Res>  {
   factory $AppInfoModelCopyWith(AppInfoModel value, $Res Function(AppInfoModel) _then) = _$AppInfoModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'cloaca_ver') String name,@JsonKey(name: 'cloaca_build') String build,@JsonKey(name: 'min_percent') int minPercent,@JsonKey(name: 'max_percent') int maxPercent,@JsonKey(name: 'min_period') int minPeriod,@JsonKey(name: 'max_period') int maxPeriod,@JsonKey(name: 'reg_phone_number') String regPhoneNumber,@JsonKey(name: 'reg_sms_code') String regSmsCode,@JsonKey(name: 'auth_phone_number') String authPhoneNumber,@JsonKey(name: 'auth_sms_code') String authSmsCode,@JsonKey(name: 'me') UserModel user,@JsonKey(name: 'order') OrderModel order,@JsonKey(name: 'calculator') CalcModel calculator,@JsonKey(name: 'docs') List<DocModel> docs,@JsonKey(name: 'payments') List<PaymentModel> payments
+@JsonKey(name: 'cloaca_ver') String name,@JsonKey(name: 'cloaca_build') String build,@JsonKey(name: 'reg_phone_number') String regPhoneNumber,@JsonKey(name: 'reg_sms_code') String regSmsCode,@JsonKey(name: 'auth_phone_number') String authPhoneNumber,@JsonKey(name: 'auth_sms_code') String authSmsCode,@JsonKey(name: 'privacy_policy_url') String privacyPolicyUrl,@JsonKey(name: 'personal_data_url') String personalDataUrl,@JsonKey(name: 'user') UserModel user,@JsonKey(name: 'contacts') ContactsModel contacts,@JsonKey(name: 'calculator') CalcModel calculator,@JsonKey(name: 'docs') List<DocModel> docs
 });
 
 
-$UserModelCopyWith<$Res> get user;$OrderModelCopyWith<$Res> get order;$CalcModelCopyWith<$Res> get calculator;
+$UserModelCopyWith<$Res> get user;$ContactsModelCopyWith<$Res> get contacts;$CalcModelCopyWith<$Res> get calculator;
 
 }
 /// @nodoc
@@ -65,24 +65,21 @@ class _$AppInfoModelCopyWithImpl<$Res>
 
 /// Create a copy of AppInfoModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? build = null,Object? minPercent = null,Object? maxPercent = null,Object? minPeriod = null,Object? maxPeriod = null,Object? regPhoneNumber = null,Object? regSmsCode = null,Object? authPhoneNumber = null,Object? authSmsCode = null,Object? user = null,Object? order = null,Object? calculator = null,Object? docs = null,Object? payments = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? build = null,Object? regPhoneNumber = null,Object? regSmsCode = null,Object? authPhoneNumber = null,Object? authSmsCode = null,Object? privacyPolicyUrl = null,Object? personalDataUrl = null,Object? user = null,Object? contacts = null,Object? calculator = null,Object? docs = null,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,build: null == build ? _self.build : build // ignore: cast_nullable_to_non_nullable
-as String,minPercent: null == minPercent ? _self.minPercent : minPercent // ignore: cast_nullable_to_non_nullable
-as int,maxPercent: null == maxPercent ? _self.maxPercent : maxPercent // ignore: cast_nullable_to_non_nullable
-as int,minPeriod: null == minPeriod ? _self.minPeriod : minPeriod // ignore: cast_nullable_to_non_nullable
-as int,maxPeriod: null == maxPeriod ? _self.maxPeriod : maxPeriod // ignore: cast_nullable_to_non_nullable
-as int,regPhoneNumber: null == regPhoneNumber ? _self.regPhoneNumber : regPhoneNumber // ignore: cast_nullable_to_non_nullable
+as String,regPhoneNumber: null == regPhoneNumber ? _self.regPhoneNumber : regPhoneNumber // ignore: cast_nullable_to_non_nullable
 as String,regSmsCode: null == regSmsCode ? _self.regSmsCode : regSmsCode // ignore: cast_nullable_to_non_nullable
 as String,authPhoneNumber: null == authPhoneNumber ? _self.authPhoneNumber : authPhoneNumber // ignore: cast_nullable_to_non_nullable
 as String,authSmsCode: null == authSmsCode ? _self.authSmsCode : authSmsCode // ignore: cast_nullable_to_non_nullable
+as String,privacyPolicyUrl: null == privacyPolicyUrl ? _self.privacyPolicyUrl : privacyPolicyUrl // ignore: cast_nullable_to_non_nullable
+as String,personalDataUrl: null == personalDataUrl ? _self.personalDataUrl : personalDataUrl // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserModel,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
-as OrderModel,calculator: null == calculator ? _self.calculator : calculator // ignore: cast_nullable_to_non_nullable
+as UserModel,contacts: null == contacts ? _self.contacts : contacts // ignore: cast_nullable_to_non_nullable
+as ContactsModel,calculator: null == calculator ? _self.calculator : calculator // ignore: cast_nullable_to_non_nullable
 as CalcModel,docs: null == docs ? _self.docs : docs // ignore: cast_nullable_to_non_nullable
-as List<DocModel>,payments: null == payments ? _self.payments : payments // ignore: cast_nullable_to_non_nullable
-as List<PaymentModel>,
+as List<DocModel>,
   ));
 }
 /// Create a copy of AppInfoModel
@@ -98,10 +95,10 @@ $UserModelCopyWith<$Res> get user {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$OrderModelCopyWith<$Res> get order {
+$ContactsModelCopyWith<$Res> get contacts {
   
-  return $OrderModelCopyWith<$Res>(_self.order, (value) {
-    return _then(_self.copyWith(order: value));
+  return $ContactsModelCopyWith<$Res>(_self.contacts, (value) {
+    return _then(_self.copyWith(contacts: value));
   });
 }/// Create a copy of AppInfoModel
 /// with the given fields replaced by the non-null parameter values.
@@ -194,10 +191,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'cloaca_ver')  String name, @JsonKey(name: 'cloaca_build')  String build, @JsonKey(name: 'min_percent')  int minPercent, @JsonKey(name: 'max_percent')  int maxPercent, @JsonKey(name: 'min_period')  int minPeriod, @JsonKey(name: 'max_period')  int maxPeriod, @JsonKey(name: 'reg_phone_number')  String regPhoneNumber, @JsonKey(name: 'reg_sms_code')  String regSmsCode, @JsonKey(name: 'auth_phone_number')  String authPhoneNumber, @JsonKey(name: 'auth_sms_code')  String authSmsCode, @JsonKey(name: 'me')  UserModel user, @JsonKey(name: 'order')  OrderModel order, @JsonKey(name: 'calculator')  CalcModel calculator, @JsonKey(name: 'docs')  List<DocModel> docs, @JsonKey(name: 'payments')  List<PaymentModel> payments)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'cloaca_ver')  String name, @JsonKey(name: 'cloaca_build')  String build, @JsonKey(name: 'reg_phone_number')  String regPhoneNumber, @JsonKey(name: 'reg_sms_code')  String regSmsCode, @JsonKey(name: 'auth_phone_number')  String authPhoneNumber, @JsonKey(name: 'auth_sms_code')  String authSmsCode, @JsonKey(name: 'privacy_policy_url')  String privacyPolicyUrl, @JsonKey(name: 'personal_data_url')  String personalDataUrl, @JsonKey(name: 'user')  UserModel user, @JsonKey(name: 'contacts')  ContactsModel contacts, @JsonKey(name: 'calculator')  CalcModel calculator, @JsonKey(name: 'docs')  List<DocModel> docs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppInfoModel() when $default != null:
-return $default(_that.name,_that.build,_that.minPercent,_that.maxPercent,_that.minPeriod,_that.maxPeriod,_that.regPhoneNumber,_that.regSmsCode,_that.authPhoneNumber,_that.authSmsCode,_that.user,_that.order,_that.calculator,_that.docs,_that.payments);case _:
+return $default(_that.name,_that.build,_that.regPhoneNumber,_that.regSmsCode,_that.authPhoneNumber,_that.authSmsCode,_that.privacyPolicyUrl,_that.personalDataUrl,_that.user,_that.contacts,_that.calculator,_that.docs);case _:
   return orElse();
 
 }
@@ -215,10 +212,10 @@ return $default(_that.name,_that.build,_that.minPercent,_that.maxPercent,_that.m
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'cloaca_ver')  String name, @JsonKey(name: 'cloaca_build')  String build, @JsonKey(name: 'min_percent')  int minPercent, @JsonKey(name: 'max_percent')  int maxPercent, @JsonKey(name: 'min_period')  int minPeriod, @JsonKey(name: 'max_period')  int maxPeriod, @JsonKey(name: 'reg_phone_number')  String regPhoneNumber, @JsonKey(name: 'reg_sms_code')  String regSmsCode, @JsonKey(name: 'auth_phone_number')  String authPhoneNumber, @JsonKey(name: 'auth_sms_code')  String authSmsCode, @JsonKey(name: 'me')  UserModel user, @JsonKey(name: 'order')  OrderModel order, @JsonKey(name: 'calculator')  CalcModel calculator, @JsonKey(name: 'docs')  List<DocModel> docs, @JsonKey(name: 'payments')  List<PaymentModel> payments)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'cloaca_ver')  String name, @JsonKey(name: 'cloaca_build')  String build, @JsonKey(name: 'reg_phone_number')  String regPhoneNumber, @JsonKey(name: 'reg_sms_code')  String regSmsCode, @JsonKey(name: 'auth_phone_number')  String authPhoneNumber, @JsonKey(name: 'auth_sms_code')  String authSmsCode, @JsonKey(name: 'privacy_policy_url')  String privacyPolicyUrl, @JsonKey(name: 'personal_data_url')  String personalDataUrl, @JsonKey(name: 'user')  UserModel user, @JsonKey(name: 'contacts')  ContactsModel contacts, @JsonKey(name: 'calculator')  CalcModel calculator, @JsonKey(name: 'docs')  List<DocModel> docs)  $default,) {final _that = this;
 switch (_that) {
 case _AppInfoModel():
-return $default(_that.name,_that.build,_that.minPercent,_that.maxPercent,_that.minPeriod,_that.maxPeriod,_that.regPhoneNumber,_that.regSmsCode,_that.authPhoneNumber,_that.authSmsCode,_that.user,_that.order,_that.calculator,_that.docs,_that.payments);case _:
+return $default(_that.name,_that.build,_that.regPhoneNumber,_that.regSmsCode,_that.authPhoneNumber,_that.authSmsCode,_that.privacyPolicyUrl,_that.personalDataUrl,_that.user,_that.contacts,_that.calculator,_that.docs);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -235,10 +232,10 @@ return $default(_that.name,_that.build,_that.minPercent,_that.maxPercent,_that.m
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'cloaca_ver')  String name, @JsonKey(name: 'cloaca_build')  String build, @JsonKey(name: 'min_percent')  int minPercent, @JsonKey(name: 'max_percent')  int maxPercent, @JsonKey(name: 'min_period')  int minPeriod, @JsonKey(name: 'max_period')  int maxPeriod, @JsonKey(name: 'reg_phone_number')  String regPhoneNumber, @JsonKey(name: 'reg_sms_code')  String regSmsCode, @JsonKey(name: 'auth_phone_number')  String authPhoneNumber, @JsonKey(name: 'auth_sms_code')  String authSmsCode, @JsonKey(name: 'me')  UserModel user, @JsonKey(name: 'order')  OrderModel order, @JsonKey(name: 'calculator')  CalcModel calculator, @JsonKey(name: 'docs')  List<DocModel> docs, @JsonKey(name: 'payments')  List<PaymentModel> payments)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'cloaca_ver')  String name, @JsonKey(name: 'cloaca_build')  String build, @JsonKey(name: 'reg_phone_number')  String regPhoneNumber, @JsonKey(name: 'reg_sms_code')  String regSmsCode, @JsonKey(name: 'auth_phone_number')  String authPhoneNumber, @JsonKey(name: 'auth_sms_code')  String authSmsCode, @JsonKey(name: 'privacy_policy_url')  String privacyPolicyUrl, @JsonKey(name: 'personal_data_url')  String personalDataUrl, @JsonKey(name: 'user')  UserModel user, @JsonKey(name: 'contacts')  ContactsModel contacts, @JsonKey(name: 'calculator')  CalcModel calculator, @JsonKey(name: 'docs')  List<DocModel> docs)?  $default,) {final _that = this;
 switch (_that) {
 case _AppInfoModel() when $default != null:
-return $default(_that.name,_that.build,_that.minPercent,_that.maxPercent,_that.minPeriod,_that.maxPeriod,_that.regPhoneNumber,_that.regSmsCode,_that.authPhoneNumber,_that.authSmsCode,_that.user,_that.order,_that.calculator,_that.docs,_that.payments);case _:
+return $default(_that.name,_that.build,_that.regPhoneNumber,_that.regSmsCode,_that.authPhoneNumber,_that.authSmsCode,_that.privacyPolicyUrl,_that.personalDataUrl,_that.user,_that.contacts,_that.calculator,_that.docs);case _:
   return null;
 
 }
@@ -250,34 +247,25 @@ return $default(_that.name,_that.build,_that.minPercent,_that.maxPercent,_that.m
 @JsonSerializable()
 
 class _AppInfoModel implements AppInfoModel {
-  const _AppInfoModel({@JsonKey(name: 'cloaca_ver') this.name = '', @JsonKey(name: 'cloaca_build') this.build = '', @JsonKey(name: 'min_percent') this.minPercent = 0, @JsonKey(name: 'max_percent') this.maxPercent = 30, @JsonKey(name: 'min_period') this.minPeriod = 61, @JsonKey(name: 'max_period') this.maxPeriod = 365, @JsonKey(name: 'reg_phone_number') this.regPhoneNumber = '', @JsonKey(name: 'reg_sms_code') this.regSmsCode = '', @JsonKey(name: 'auth_phone_number') this.authPhoneNumber = '', @JsonKey(name: 'auth_sms_code') this.authSmsCode = '', @JsonKey(name: 'me') this.user = const UserModel(), @JsonKey(name: 'order') this.order = const OrderModel(), @JsonKey(name: 'calculator') this.calculator = const CalcModel(), @JsonKey(name: 'docs') final  List<DocModel> docs = const [], @JsonKey(name: 'payments') final  List<PaymentModel> payments = const []}): _docs = docs,_payments = payments;
+  const _AppInfoModel({@JsonKey(name: 'cloaca_ver') this.name = '', @JsonKey(name: 'cloaca_build') this.build = '', @JsonKey(name: 'reg_phone_number') this.regPhoneNumber = '', @JsonKey(name: 'reg_sms_code') this.regSmsCode = '', @JsonKey(name: 'auth_phone_number') this.authPhoneNumber = '', @JsonKey(name: 'auth_sms_code') this.authSmsCode = '', @JsonKey(name: 'privacy_policy_url') this.privacyPolicyUrl = '', @JsonKey(name: 'personal_data_url') this.personalDataUrl = '', @JsonKey(name: 'user') this.user = const UserModel(), @JsonKey(name: 'contacts') this.contacts = const ContactsModel(), @JsonKey(name: 'calculator') this.calculator = const CalcModel(), @JsonKey(name: 'docs') final  List<DocModel> docs = const []}): _docs = docs;
   factory _AppInfoModel.fromJson(Map<String, dynamic> json) => _$AppInfoModelFromJson(json);
 
 @override@JsonKey(name: 'cloaca_ver') final  String name;
 @override@JsonKey(name: 'cloaca_build') final  String build;
-@override@JsonKey(name: 'min_percent') final  int minPercent;
-@override@JsonKey(name: 'max_percent') final  int maxPercent;
-@override@JsonKey(name: 'min_period') final  int minPeriod;
-@override@JsonKey(name: 'max_period') final  int maxPeriod;
 @override@JsonKey(name: 'reg_phone_number') final  String regPhoneNumber;
 @override@JsonKey(name: 'reg_sms_code') final  String regSmsCode;
 @override@JsonKey(name: 'auth_phone_number') final  String authPhoneNumber;
 @override@JsonKey(name: 'auth_sms_code') final  String authSmsCode;
-@override@JsonKey(name: 'me') final  UserModel user;
-@override@JsonKey(name: 'order') final  OrderModel order;
+@override@JsonKey(name: 'privacy_policy_url') final  String privacyPolicyUrl;
+@override@JsonKey(name: 'personal_data_url') final  String personalDataUrl;
+@override@JsonKey(name: 'user') final  UserModel user;
+@override@JsonKey(name: 'contacts') final  ContactsModel contacts;
 @override@JsonKey(name: 'calculator') final  CalcModel calculator;
  final  List<DocModel> _docs;
 @override@JsonKey(name: 'docs') List<DocModel> get docs {
   if (_docs is EqualUnmodifiableListView) return _docs;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_docs);
-}
-
- final  List<PaymentModel> _payments;
-@override@JsonKey(name: 'payments') List<PaymentModel> get payments {
-  if (_payments is EqualUnmodifiableListView) return _payments;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_payments);
 }
 
 
@@ -294,16 +282,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.build, build) || other.build == build)&&(identical(other.minPercent, minPercent) || other.minPercent == minPercent)&&(identical(other.maxPercent, maxPercent) || other.maxPercent == maxPercent)&&(identical(other.minPeriod, minPeriod) || other.minPeriod == minPeriod)&&(identical(other.maxPeriod, maxPeriod) || other.maxPeriod == maxPeriod)&&(identical(other.regPhoneNumber, regPhoneNumber) || other.regPhoneNumber == regPhoneNumber)&&(identical(other.regSmsCode, regSmsCode) || other.regSmsCode == regSmsCode)&&(identical(other.authPhoneNumber, authPhoneNumber) || other.authPhoneNumber == authPhoneNumber)&&(identical(other.authSmsCode, authSmsCode) || other.authSmsCode == authSmsCode)&&(identical(other.user, user) || other.user == user)&&(identical(other.order, order) || other.order == order)&&(identical(other.calculator, calculator) || other.calculator == calculator)&&const DeepCollectionEquality().equals(other._docs, _docs)&&const DeepCollectionEquality().equals(other._payments, _payments));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.build, build) || other.build == build)&&(identical(other.regPhoneNumber, regPhoneNumber) || other.regPhoneNumber == regPhoneNumber)&&(identical(other.regSmsCode, regSmsCode) || other.regSmsCode == regSmsCode)&&(identical(other.authPhoneNumber, authPhoneNumber) || other.authPhoneNumber == authPhoneNumber)&&(identical(other.authSmsCode, authSmsCode) || other.authSmsCode == authSmsCode)&&(identical(other.privacyPolicyUrl, privacyPolicyUrl) || other.privacyPolicyUrl == privacyPolicyUrl)&&(identical(other.personalDataUrl, personalDataUrl) || other.personalDataUrl == personalDataUrl)&&(identical(other.user, user) || other.user == user)&&(identical(other.contacts, contacts) || other.contacts == contacts)&&(identical(other.calculator, calculator) || other.calculator == calculator)&&const DeepCollectionEquality().equals(other._docs, _docs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,build,minPercent,maxPercent,minPeriod,maxPeriod,regPhoneNumber,regSmsCode,authPhoneNumber,authSmsCode,user,order,calculator,const DeepCollectionEquality().hash(_docs),const DeepCollectionEquality().hash(_payments));
+int get hashCode => Object.hash(runtimeType,name,build,regPhoneNumber,regSmsCode,authPhoneNumber,authSmsCode,privacyPolicyUrl,personalDataUrl,user,contacts,calculator,const DeepCollectionEquality().hash(_docs));
 
 @override
 String toString() {
-  return 'AppInfoModel(name: $name, build: $build, minPercent: $minPercent, maxPercent: $maxPercent, minPeriod: $minPeriod, maxPeriod: $maxPeriod, regPhoneNumber: $regPhoneNumber, regSmsCode: $regSmsCode, authPhoneNumber: $authPhoneNumber, authSmsCode: $authSmsCode, user: $user, order: $order, calculator: $calculator, docs: $docs, payments: $payments)';
+  return 'AppInfoModel(name: $name, build: $build, regPhoneNumber: $regPhoneNumber, regSmsCode: $regSmsCode, authPhoneNumber: $authPhoneNumber, authSmsCode: $authSmsCode, privacyPolicyUrl: $privacyPolicyUrl, personalDataUrl: $personalDataUrl, user: $user, contacts: $contacts, calculator: $calculator, docs: $docs)';
 }
 
 
@@ -314,11 +302,11 @@ abstract mixin class _$AppInfoModelCopyWith<$Res> implements $AppInfoModelCopyWi
   factory _$AppInfoModelCopyWith(_AppInfoModel value, $Res Function(_AppInfoModel) _then) = __$AppInfoModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'cloaca_ver') String name,@JsonKey(name: 'cloaca_build') String build,@JsonKey(name: 'min_percent') int minPercent,@JsonKey(name: 'max_percent') int maxPercent,@JsonKey(name: 'min_period') int minPeriod,@JsonKey(name: 'max_period') int maxPeriod,@JsonKey(name: 'reg_phone_number') String regPhoneNumber,@JsonKey(name: 'reg_sms_code') String regSmsCode,@JsonKey(name: 'auth_phone_number') String authPhoneNumber,@JsonKey(name: 'auth_sms_code') String authSmsCode,@JsonKey(name: 'me') UserModel user,@JsonKey(name: 'order') OrderModel order,@JsonKey(name: 'calculator') CalcModel calculator,@JsonKey(name: 'docs') List<DocModel> docs,@JsonKey(name: 'payments') List<PaymentModel> payments
+@JsonKey(name: 'cloaca_ver') String name,@JsonKey(name: 'cloaca_build') String build,@JsonKey(name: 'reg_phone_number') String regPhoneNumber,@JsonKey(name: 'reg_sms_code') String regSmsCode,@JsonKey(name: 'auth_phone_number') String authPhoneNumber,@JsonKey(name: 'auth_sms_code') String authSmsCode,@JsonKey(name: 'privacy_policy_url') String privacyPolicyUrl,@JsonKey(name: 'personal_data_url') String personalDataUrl,@JsonKey(name: 'user') UserModel user,@JsonKey(name: 'contacts') ContactsModel contacts,@JsonKey(name: 'calculator') CalcModel calculator,@JsonKey(name: 'docs') List<DocModel> docs
 });
 
 
-@override $UserModelCopyWith<$Res> get user;@override $OrderModelCopyWith<$Res> get order;@override $CalcModelCopyWith<$Res> get calculator;
+@override $UserModelCopyWith<$Res> get user;@override $ContactsModelCopyWith<$Res> get contacts;@override $CalcModelCopyWith<$Res> get calculator;
 
 }
 /// @nodoc
@@ -331,24 +319,21 @@ class __$AppInfoModelCopyWithImpl<$Res>
 
 /// Create a copy of AppInfoModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? build = null,Object? minPercent = null,Object? maxPercent = null,Object? minPeriod = null,Object? maxPeriod = null,Object? regPhoneNumber = null,Object? regSmsCode = null,Object? authPhoneNumber = null,Object? authSmsCode = null,Object? user = null,Object? order = null,Object? calculator = null,Object? docs = null,Object? payments = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? build = null,Object? regPhoneNumber = null,Object? regSmsCode = null,Object? authPhoneNumber = null,Object? authSmsCode = null,Object? privacyPolicyUrl = null,Object? personalDataUrl = null,Object? user = null,Object? contacts = null,Object? calculator = null,Object? docs = null,}) {
   return _then(_AppInfoModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,build: null == build ? _self.build : build // ignore: cast_nullable_to_non_nullable
-as String,minPercent: null == minPercent ? _self.minPercent : minPercent // ignore: cast_nullable_to_non_nullable
-as int,maxPercent: null == maxPercent ? _self.maxPercent : maxPercent // ignore: cast_nullable_to_non_nullable
-as int,minPeriod: null == minPeriod ? _self.minPeriod : minPeriod // ignore: cast_nullable_to_non_nullable
-as int,maxPeriod: null == maxPeriod ? _self.maxPeriod : maxPeriod // ignore: cast_nullable_to_non_nullable
-as int,regPhoneNumber: null == regPhoneNumber ? _self.regPhoneNumber : regPhoneNumber // ignore: cast_nullable_to_non_nullable
+as String,regPhoneNumber: null == regPhoneNumber ? _self.regPhoneNumber : regPhoneNumber // ignore: cast_nullable_to_non_nullable
 as String,regSmsCode: null == regSmsCode ? _self.regSmsCode : regSmsCode // ignore: cast_nullable_to_non_nullable
 as String,authPhoneNumber: null == authPhoneNumber ? _self.authPhoneNumber : authPhoneNumber // ignore: cast_nullable_to_non_nullable
 as String,authSmsCode: null == authSmsCode ? _self.authSmsCode : authSmsCode // ignore: cast_nullable_to_non_nullable
+as String,privacyPolicyUrl: null == privacyPolicyUrl ? _self.privacyPolicyUrl : privacyPolicyUrl // ignore: cast_nullable_to_non_nullable
+as String,personalDataUrl: null == personalDataUrl ? _self.personalDataUrl : personalDataUrl // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserModel,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
-as OrderModel,calculator: null == calculator ? _self.calculator : calculator // ignore: cast_nullable_to_non_nullable
+as UserModel,contacts: null == contacts ? _self.contacts : contacts // ignore: cast_nullable_to_non_nullable
+as ContactsModel,calculator: null == calculator ? _self.calculator : calculator // ignore: cast_nullable_to_non_nullable
 as CalcModel,docs: null == docs ? _self._docs : docs // ignore: cast_nullable_to_non_nullable
-as List<DocModel>,payments: null == payments ? _self._payments : payments // ignore: cast_nullable_to_non_nullable
-as List<PaymentModel>,
+as List<DocModel>,
   ));
 }
 
@@ -365,10 +350,10 @@ $UserModelCopyWith<$Res> get user {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$OrderModelCopyWith<$Res> get order {
+$ContactsModelCopyWith<$Res> get contacts {
   
-  return $OrderModelCopyWith<$Res>(_self.order, (value) {
-    return _then(_self.copyWith(order: value));
+  return $ContactsModelCopyWith<$Res>(_self.contacts, (value) {
+    return _then(_self.copyWith(contacts: value));
   });
 }/// Create a copy of AppInfoModel
 /// with the given fields replaced by the non-null parameter values.
