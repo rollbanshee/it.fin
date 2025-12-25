@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:it_fin_cloaca/core/router/redirect_service.dart';
-import 'package:it_fin_cloaca/features/data/datasources/local/auth_local_data_source.dart';
+import 'package:it_fin_cloaca/core/server/server_config.dart';
+import 'package:it_fin_cloaca/features/data/datasources/local/app_info_local_file_data_source.dart';
 import 'package:it_fin_cloaca/features/data/datasources/local/onboarding_local_data_source.dart';
 import 'package:it_fin_cloaca/features/data/datasources/remote/app_info_remote_data_source.dart';
 import 'package:it_fin_cloaca/features/data/repository/documents_repo_impl.dart';
@@ -22,6 +23,7 @@ import 'package:it_fin_cloaca/features/presentation/logic/home/home/home_cubit.d
 import 'package:it_fin_cloaca/features/presentation/logic/onboarding/onboarding_cubit.dart';
 import 'package:it_fin_cloaca/features/presentation/logic/timer/timer_cubit.dart';
 
+import '../../features/data/datasources/local/auth_local_data_source.dart';
 import '../../features/data/datasources/local/user_local_data_source.dart';
 import '../../features/data/models/user/user_model.dart';
 import '../../features/data/repository/app_info_repo_impl.dart';
@@ -38,8 +40,15 @@ final GetIt getIt = GetIt.instance;
 
 Future<void> initDI() async {
   getIt.registerLazySingleton(() => PrefsService());
-  getIt.registerLazySingleton(() => createDio());
+  if (!ServerConfig.useMock) getIt.registerLazySingleton(() => createDio());
+  getIt.registerLazySingleton(() => RedirectService(getIt(), getIt()));
+  _registerDataSources();
+  _registerRepositories();
+  _registerCubitsBlocs();
+}
 
+// datasources
+void _registerDataSources() {
   getIt.registerLazySingleton(() => OnboardingLocalDataSource(getIt()));
   getIt.registerLazySingleton<UserLocalDataSource>(
     () => UserLocalDataSourceImpl(getIt()),
@@ -47,11 +56,15 @@ Future<void> initDI() async {
   getIt.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(getIt()),
   );
-
   getIt.registerLazySingleton<AppInfoRemoteDataSource>(
-    () => AppInfoRemoteDataSourceImpl(getIt()),
+    () => ServerConfig.useMock
+        ? AppInfoLocalFileDataSourceImpl()
+        : AppInfoRemoteDataSourceImpl(getIt()),
   );
+}
 
+// repositories
+void _registerRepositories() {
   getIt.registerLazySingleton<AppInfoRepo>(() => AppInfoRepoImpl(getIt()));
   getIt.registerLazySingleton<AuthRepo>(
     () => AuthRepoImpl(getIt(), getIt(), getIt()),
@@ -69,8 +82,10 @@ Future<void> initDI() async {
   getIt.registerLazySingleton<PaymentsRepo>(
     () => PaymentsRepoImpl(getIt(), getIt()),
   );
+}
 
-  getIt.registerLazySingleton(() => RedirectService(getIt(), getIt()));
+// cubits&blocs
+void _registerCubitsBlocs() {
   getIt.registerFactory(() => HomeCubit(getIt(), getIt()));
   getIt.registerFactory(() => SplashCubit(getIt()));
   getIt.registerFactory(() => AuthStepsCubit(getIt()));

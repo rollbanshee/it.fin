@@ -28,7 +28,12 @@ class SplashScreen extends StatelessWidget {
               builder: (context, state) => state.maybeWhen(
                 loading: () =>
                     CircularProgressIndicator(color: AppColors.mainPurple),
-                error: (error) => AppErrorRow(error: error.message),
+                error: (error) => SingleChildScrollView(
+                  child: AppErrorRow(
+                    error: error.message,
+                    onPress: () => context.read<SplashCubit>().loadAppInfo(),
+                  ),
+                ),
                 orElse: () => SizedBox.shrink(),
               ),
             ),
